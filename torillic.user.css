@@ -1,0 +1,598 @@
+/* 加载你的中文字体 */
+@font-face {
+    font-family: "Noto Serif SC";
+    src: url('torillic/assets/fonts/NotoSerifSC/noto-serif-sc-chinese-simplified-500-normal.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+}
+
+/* 强制将中文字体插入到正文和标题的字体栈中 */
+body, #write, h1, h2, h3, h4, h5, h6, p, div, li {
+    font-family: 'Alegreya', 'Crimson Text', 'Noto Serif SC', serif !important;
+}
+
+/* 代码（行内 `code` 与围栏代码块）统一用等宽字体。
+   注意：上面那条全局规则带 div + !important，而 Typora 的围栏代码块
+   内部是一层层 div（.md-fences / CodeMirror 行），会被它连英文一起覆盖成
+   正文字体 Alegreya（中文则成了 Noto Serif SC）。这里用更高优先级改回来，
+   让行内代码和代码块表现一致：英文 Source Code Pro，中文用 Noto Serif SC 兜底。
+   若想让代码里的中文用系统字体（微软雅黑），把下面的 'Noto Serif SC' 换成 'Microsoft YaHei'。 */
+#write .md-fences,
+#write .md-fences *,
+#write pre,
+#write code,
+#write kbd {
+    font-family: var(--mono) !important;
+}
+
+/* 行内代码（`…`）外观：中文回退到思源宋体后字形和正文接近，光靠字体分不出来，
+   这里给它加一块浅绿纸片底 + 细红边，让人一眼看出是代码（颜色取自主题 --green / --red）。 */
+#write code {
+    background: rgba(224, 229, 193, .72) !important;   /* --green #e0e5c1 的浅色 */
+    border: 1px solid rgba(130, 32, 0, .28) !important;
+    border-radius: 4px;
+    padding: 0.05em 0.4em;
+    margin: 0 0.12em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+/* 兜底：如果代码块内部出现 <code>（如导出 HTML 的 pre > code），不要重复套小标签 */
+#write pre code {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+}
+
+/* ============================================================
+   单栏模式：把 Torillic 的双栏（先左后右）改回从上到下
+   原主题在 #write 上设了 column-count: 2 / column-width: 8cm，
+   这里统一覆盖为单栏，并中和所有只在双栏下成立的规则。
+   ============================================================ */
+
+/* 1. 核心：只保留一栏 */
+#write,
+#typora-source,
+.torillic-page {
+    column-count: 1 !important;
+    column-width: auto !important;
+    column-gap: normal !important;
+    column-rule: none !important;
+}
+
+/* 2. h1 / h2 原本横跨两栏，单栏下取消跨栏设定 */
+#write h1, #write h2, #write h3,
+#write h4, #write h5, #write h6 {
+    column-span: none !important;
+}
+
+/* 2b. 屏幕阅读时去掉强制分页（打印/导出 PDF 仍保留主题原本的分页行为） */
+@media screen {
+    #write h1,
+    #write h1:empty,
+    #write .break-page-before,
+    #write .break-page-after {
+        break-before: auto !important;
+        break-after: auto !important;
+    }
+}
+
+/* 3. 空白 h1 / h3 原本是分页、分栏符：单栏下退化为普通行距，且去掉绿色提示线 */
+#write h1:empty,
+#write h3:empty {
+    border-bottom: none !important;
+    margin: 0.8em 0 !important;
+    line-height: 0 !important;
+}
+
+/* 4. hr：原主题是 8cm 宽的左侧红条（双栏视觉），改成普通水平分隔线 */
+#write hr,
+#write blockquote hr {
+    border-left-width: 0 !important;
+    border-top: 1.5pt solid var(--yellow) !important;
+    border-bottom: none !important;
+    margin: 18pt auto !important;
+}
+
+/* 5. 单栏下行宽变长，图片改为居中且不超出正文宽度 */
+#write img {
+    margin: -5mm auto !important;
+    display: block;
+}
+#write p > img:only-child {
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* ============================================================
+   放大可书写面积 + 正文字号
+   原主题：纸宽死锁 A4 21cm（794px），内边距 2cm，
+           box-sizing 为 border-box ⇒ 正文实际只有 643px 宽，且不随窗口变化；
+           正文字号 12pt=16px，标题用绝对 pt（36/28/24/18/14/12pt）。
+   现在：纸面随窗口伸缩（上限 --page-max），内边距收窄，正文放大到 --fs-body，
+         标题改为跟随正文的 em 倍数（避免 h5/h6 比正文还小）。
+   ⚠️ 仅在屏幕上生效，打印 / 导出 PDF 仍按主题原本的 A4 与字号。
+   要微调只改下面 4 个变量即可。
+   ============================================================ */
+:root {
+    --page-max: 62rem;   /* 纸面最大宽度：62rem≈992px；想更宽改 68rem，想窄改 54rem */
+    --page-pad: 1.5cm;   /* 纸面内边距：原 2cm；怕挤可回 1.8cm */
+    --fs-body: 18px;     /* 正文字号：原 16px；想再大改 19px / 20px，想小改 17px */
+    --lh-body: 1.55;     /* 行距：原 1.43；觉得太松改 1.45，觉得挤改 1.7 */
+    /* 等宽字体栈：原主题只有 'Source Code Pro'，没有中文兜底会掉到系统默认字体；
+       这里加上 Noto Serif SC 作为中文回退（英文/数字仍走 Source Code Pro） */
+    --mono: 'Source Code Pro', 'Noto Serif SC', monospace;
+    /* 主题本体的 --head / --body 只写了西文字体（'Crimson Text' / 'Alegreya'），
+       任何直接使用 var(--head) / var(--body) 的规则（如 h5、h6、页眉、导出侧边栏）里的中文
+       会因为没有兜底而掉回系统默认字体；这里统一补上 Noto Serif SC。 */
+    --head: 'Crimson Text', 'Noto Serif SC', serif;
+    --body: 'Alegreya', 'Crimson Text', 'Noto Serif SC', serif;
+}
+
+@media screen {
+    #write,
+    #typora-source {
+        width: min(calc(100% - 3rem), var(--page-max)) !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        margin: 1.5rem auto !important;
+        padding: var(--page-pad) !important;
+        font-size: var(--fs-body) !important;   /* ← 正文字号 */
+        line-height: var(--lh-body) !important; /* ← 行距 */
+    }
+
+    /* 顶部留白压缩（原 4rem + 2cm ≈ 140px 才到第一行） */
+    #write > *:first-child,
+    #typora-source > *:first-child {
+        margin-block-start: 0 !important;
+    }
+
+    /* 标题改为跟随正文等比放大（原主题用绝对 pt，会与正文脱钩：
+       正文一放大，h5 14pt / h6 12pt 反而比正文还小）。
+       现在的倍数≈原来的观感：h1 2.2 / h2 1.8 / h3 1.5 / h4 1.3 / h5 1.12 / h6 1 */
+    #write h1 { font-size: 2.2em !important; }
+    #write h2 { font-size: 1.8em !important; }
+    #write h3 { font-size: 1.5em !important; }
+    #write h4 { font-size: 1.3em !important; }
+    #write h5 { font-size: 1.12em !important; }
+    #write h6 { font-size: 1em !important; }
+
+    /* 代码块原本是 0.9rem（14.4px），正文放大后会显得太小，改为跟随正文 */
+    #write .md-fences,
+    #write pre,
+    #write code,
+    #write kbd {
+        font-size: 0.92em !important;
+    }
+}
+
+/* ============================================================
+   界面控件可读性修复：搜索面板 + 右侧滚动条
+   ------------------------------------------------------------
+   原因：Typora 内置样式里
+       #md-searchpanel        { background: inherit }
+       #md-searchpanel input  { background: inherit; color: inherit }
+   而本主题给 content 设了 background-image: 木纹图，
+   于是搜索面板连输入框一起"继承"成了木纹背景 —— 深色字压在深色木纹上，看不清。
+   右侧滚动条同理：轨道是 rgba(0,0,0,0) 全透明、滑块是 rgba(0,0,0,.3)，
+   在木纹背景上几乎不可见。
+   下面只给这两处补上实色底（不改动正文排版）。
+   ============================================================ */
+
+/* ---------- 1. 搜索 / 替换面板 ---------- */
+#md-searchpanel {
+    background: var(--offwhite) !important;         /* 与正文纸面同色 #fcf5e5，不再继承木纹 */
+    background-color: var(--offwhite) !important;
+    background-image: none !important;
+    color: #2b1d12 !important;                      /* 面板文字：深棕 */
+    border-bottom: 2pt solid var(--red) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .45) !important;
+    text-shadow: none !important;
+}
+
+/* 输入框：比纸面略亮一档 + 黄细边，看得出是一格输入区，文字清晰 */
+#md-searchpanel input {
+    background: #fffdf6 !important;
+    background-color: #fffdf6 !important;
+    background-image: none !important;
+    color: #2b1d12 !important;
+    border: 1px solid var(--yellow) !important;
+    border-radius: 2px !important;
+    padding: 0 .45em !important;
+    box-shadow: none !important;
+}
+
+#md-searchpanel input:focus {
+    border-color: var(--red) !important;
+    outline: none !important;
+}
+
+#md-searchpanel input::placeholder {
+    color: rgba(43, 29, 18, .45) !important;
+}
+
+/* 面板上的文字、按钮、选项也统一到深棕，避免低对比度 */
+#md-searchpanel .btn,
+#md-searchpanel label,
+#md-searchpanel span,
+#md-searchpanel a,
+#md-searchpanel #md-search-type-label,
+#md-searchpanel #md-replace-type-label,
+#md-searchpanel #search-panel-status,
+#md-searchpanel .searchpanel-search-option-btn {
+    color: #2b1d12 !important;
+}
+
+/* 但"找不到结果"的红色提示要保留 */
+#md-searchpanel #search-panel-status .error-message {
+    color: #b3261e !important;
+}
+
+/* 已选中状态的高亮块，反色处理成红底白字 */
+#md-searchpanel .searchpanel-search-option-btn.active,
+#md-searchpanel .btn.active {
+    background-color: var(--red) !important;
+    color: var(--offwhite) !important;
+}
+
+/* ---------- 2. 右侧滚动条 ---------- */
+::-webkit-scrollbar {
+    width: 13px;
+    height: 10px;
+    background: transparent !important;
+}
+
+/* 轨道：与正文纸面同色（实色，不再透明） */
+::-webkit-scrollbar-track {
+    background: var(--offwhite) !important;
+    background-color: var(--offwhite) !important;
+    border-left: 1px solid rgba(130, 32, 0, .30) !important;
+}
+
+/* 滑块：主题的黄色，hover 变红 */
+::-webkit-scrollbar-thumb {
+    background: var(--yellow) !important;
+    background-clip: padding-box !important;
+    border: 3px solid transparent !important;
+    border-radius: 7px !important;
+    min-height: 40px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #b8913f !important;
+    background-clip: padding-box !important;
+    border: 3px solid transparent !important;
+}
+
+::-webkit-scrollbar-thumb:active {
+    background: var(--red) !important;
+    background-clip: padding-box !important;
+    border: 2px solid transparent !important;
+}
+
+::-webkit-scrollbar-corner {
+    background: transparent !important;
+}
+
+/* ---------- 3. 底部按钮（侧边栏开关 / 源码模式 / 拼写检查 / 字数统计） ----------
+   问题：Typora 默认 footer.ty-footer 是透明底、文字颜色继承 body，而本主题的
+   底层是深色木纹图 —— 深色字压在木纹上看不见，只有 hover 时 Typora 临时加浅底
+   才显出来；拼写检查、字数统计展开钮默认 opacity:0，同样只在 hover 时出现。
+   处理：不铺整条底栏，footer 保持透明，只给单个 .footer-item 按钮做成
+   「米色纸片 + 深棕字 + 红边」的小标签，直接浮在木纹上。 */
+footer.ty-footer {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-top: none !important;
+    color: #2b1d12 !important;
+    height: 30px !important;
+}
+
+footer.ty-footer .footer-item {
+    background: var(--offwhite) !important;
+    background-color: var(--offwhite) !important;
+    background-image: none !important;
+    color: #2b1d12 !important;
+    border: 1px solid rgba(130, 32, 0, .45) !important;
+    border-radius: 4px !important;
+    height: 22px !important;
+    line-height: 20px !important;
+    padding: 0 8px !important;
+    margin: 3px 3px !important;
+    box-sizing: border-box !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+    opacity: 1 !important;
+}
+
+/* 按钮里的图标与文字统一深棕、常显（含 Typora 默认 opacity:0 的拼写检查项） */
+footer.ty-footer .footer-item * {
+    color: #2b1d12 !important;
+    opacity: 1 !important;
+}
+
+/* 悬停换成主题黄底 */
+footer.ty-footer .footer-item:hover {
+    background: var(--yellow) !important;
+    border-color: var(--red) !important;
+}
+
+/* 源码模式激活时保持黄色高亮 */
+.typora-sourceview-on footer.ty-footer #toggle-sourceview-btn {
+    background: var(--yellow) !important;
+    border-color: var(--red) !important;
+}
+
+/* ============================================================
+   4. 内容元素补全：YAML 头 / [TOC] / 标题层级提示 / 提示框 / 多级有序列表 / 甘特图
+   ============================================================ */
+
+/* 4.1 YAML 头信息（--- ... ---）
+   Typora 基础样式用 pre.md-meta-block { background:#ccc }（优先级高于主题的 .md-meta-block），
+   所以会显出灰色底；这里改成纸面绿底 + 深棕等宽字 + 红色左边线。 */
+#write pre.md-meta-block {
+    background: var(--green) !important;
+    background-color: var(--green) !important;
+    color: #4a3520 !important;
+    border-left: 3px solid var(--red);
+    border-radius: 4px;
+    padding: 10pt 14pt !important;
+    margin: 0 0 1.2em 0;
+    font-size: 0.9em !important;
+    line-height: 1.65 !important;
+    white-space: pre-wrap !important;
+    box-shadow: inset 0 0 0 1px rgba(130, 32, 0, .12);
+}
+#write pre.md-meta-block * {
+    color: #4a3520 !important;
+}
+
+/* 4.2 [TOC] 目录：原版是裸的一段蓝字，改成淡绿纸片卡片，与正文区分 */
+#write .md-toc {
+    background: rgba(224, 229, 193, .55) !important;
+    border: 1px solid rgba(130, 32, 0, .28) !important;
+    border-left: 4px solid var(--red) !important;
+    border-radius: 6px !important;
+    padding: 8pt 14pt 8pt 12pt !important;
+    margin: 1.2em 0 !important;
+    font-size: 0.95em !important;
+    line-height: 1.42 !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .10);
+}
+#write .md-toc .md-toc-content {
+    margin: 0 !important;
+}
+#write .md-toc .md-toc-item {
+    display: block !important;
+    color: #2b1d12 !important;
+    margin: 0 !important;
+    line-height: 1.42 !important;
+}
+#write .md-toc .md-toc-inner {
+    color: inherit !important;
+    text-decoration: none !important;
+    border-bottom: 1px dotted transparent;
+    line-height: inherit !important;
+}
+#write .md-toc .md-toc-inner:hover {
+    color: var(--red) !important;
+    border-bottom-color: var(--red);
+}
+#write .md-toc .md-toc-h1 .md-toc-inner {
+    color: var(--red) !important;
+    letter-spacing: .5px;
+}
+#write .md-toc .md-toc-h2 .md-toc-inner {
+    font-weight: 600;
+}
+
+/* 4.3 标题层级提示
+   Typora 只在光标聚焦（.md-focus）h3–h6 时用 :before 画一个浅灰小标签（--heading-char-color 未定义时是 #ddd），
+   h1/h2 原生没有。这里补齐 h1/h2，同时把显示条件扩到 :hover（悬停即可看到，点击聚焦自然也在其中），
+   并统一成红棕描边 + 淡绿底的小标签，在纸上看得清。 */
+#write h1.md-focus:before, #write h1:hover:before { content: 'h1'; }
+#write h2.md-focus:before, #write h2:hover:before { content: 'h2'; }
+#write h3.md-focus:before, #write h3:hover:before { content: 'h3'; }
+#write h4.md-focus:before, #write h4:hover:before { content: 'h4'; }
+#write h5.md-focus:before, #write h5:hover:before { content: 'h5'; }
+#write h6.md-focus:before, #write h6:hover:before { content: 'h6'; }
+#write h1.md-focus:before, #write h1:hover:before,
+#write h2.md-focus:before, #write h2:hover:before,
+#write h3.md-focus:before, #write h3:hover:before,
+#write h4.md-focus:before, #write h4:hover:before,
+#write h5.md-focus:before, #write h5:hover:before,
+#write h6.md-focus:before, #write h6:hover:before {
+    position: absolute !important;
+    float: none !important;
+    left: -2.1rem !important;
+    top: .357rem !important;
+    margin: 0 !important;   /* 抵消入口 torillic.css 里 h3:before 的 margin-top:-1cm（分页标记），否则 h3 的标签会飘到上一行 */
+    font-family: var(--mono) !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    line-height: 1.5 !important;
+    padding: 0 4px !important;
+    color: var(--red) !important;
+    background: rgba(224, 229, 193, .92) !important;
+    border: 1px solid rgba(130, 32, 0, .5) !important;
+    border-radius: 3px !important;
+    white-space: nowrap;
+    z-index: 1;
+    pointer-events: none;
+}
+#write h5.md-focus:before, #write h5:hover:before,
+#write h6.md-focus:before, #write h6:hover:before {
+    top: 0 !important;
+}
+
+/* 4.4 GitHub 警告框（[!NOTE] / [!TIP] / [!IMPORTANT] / [!WARNING] / [!CAUTION]）
+   原版只有一条左边色条 + 彩色标题字，几乎和普通引用一样；改成带底色的纸面提示卡片，
+   标题做成对应颜色的小标签。 */
+#write .md-alert {
+    --alert-color: #2e6f9e;
+    padding: 8pt 14pt !important;
+    margin: 1em 0 !important;
+    border: 1px solid rgba(46, 111, 158, .45) !important;
+    border-left: 4px solid var(--alert-color) !important;
+    border-radius: 5px !important;
+    background: rgba(46, 111, 158, .09) !important;
+    color: inherit !important;
+}
+#write .md-alert-note {
+    --alert-color: #2e6f9e;
+    border-color: rgba(46, 111, 158, .45) !important;
+    border-left-color: #2e6f9e !important;
+    background: rgba(46, 111, 158, .09) !important;
+}
+#write .md-alert-tip {
+    --alert-color: #3f7d4e;
+    border-color: rgba(63, 125, 78, .45) !important;
+    border-left-color: #3f7d4e !important;
+    background: rgba(63, 125, 78, .10) !important;
+}
+#write .md-alert-important {
+    --alert-color: #6b4fa0;
+    border-color: rgba(107, 79, 160, .45) !important;
+    border-left-color: #6b4fa0 !important;
+    background: rgba(107, 79, 160, .09) !important;
+}
+#write .md-alert-warning {
+    --alert-color: #b07414;
+    border-color: rgba(176, 116, 20, .5) !important;
+    border-left-color: #b07414 !important;
+    background: rgba(176, 116, 20, .11) !important;
+}
+#write .md-alert-caution {
+    --alert-color: #822000;
+    border-color: rgba(130, 32, 0, .45) !important;
+    border-left-color: #822000 !important;
+    background: rgba(130, 32, 0, .08) !important;
+}
+#write .md-alert .md-alert-text,
+#write .md-alert .md-alert-text-note,
+#write .md-alert .md-alert-text-tip,
+#write .md-alert .md-alert-text-important,
+#write .md-alert .md-alert-text-warning,
+#write .md-alert .md-alert-text-caution {
+    display: inline-block;
+    padding: 1px 8px !important;
+    border-radius: 3px !important;
+    background: var(--alert-color) !important;
+    color: #fffdf6 !important;
+    font-size: .82em !important;
+    font-weight: 700 !important;
+    letter-spacing: .3px;
+    line-height: 1.5 !important;
+}
+#write .md-alert .md-alert-text svg {
+    fill: #fffdf6 !important;
+}
+#write .md-alert p:first-child {
+    margin-top: 0;
+}
+#write .md-alert p:last-child {
+    margin-bottom: 0;
+}
+
+/* 4.5 多级有序列表：原来各层都显示 "1." 同款格式；
+   这里按层级切换样式：1. → a. → i. → A.（5e 手册 / 法典式分级） */
+#write ol {
+    list-style-type: decimal !important;
+    padding-left: 2.2em !important;
+}
+#write ol ol {
+    list-style-type: lower-alpha !important;
+}
+#write ol ol ol {
+    list-style-type: lower-roman !important;
+}
+#write ol ol ol ol {
+    list-style-type: upper-alpha !important;
+}
+
+/* 4.6 Mermaid 甘特图
+   Typora 对甘特图有专门的放大规则：侧边栏未固定时把它按 98vw 横向撑出纸面（#write.enable-diagrams > [mermaid-type=gantt].md-fences），
+   纸面只有 62rem 宽时会左右被裁 / 露出纸外。这里让它留在纸面内，超宽时横向滚动。 */
+#write > [mermaid-type=gantt] .md-diagram-panel,
+#write > [mermaid-type=gantt].md-focus .md-diagram-panel {
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+}
+#write.enable-diagrams > [mermaid-type=gantt].md-fences:not(.md-focus) {
+    width: 100% !important;
+    margin-left: 0 !important;
+}
+#write > [mermaid-type=gantt] .md-diagram-panel > svg {
+    display: block;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 0 auto;
+}
+
+/* 4.7 五、六级标题的区分样式
+   原版 h5 只是加粗、h6 只是下划线，层级感弱。这里：
+   - h5：Crimson Text 小型大写 + 暗红 + 左侧黄色竖线，与 h4 的黄色下划线成套（“竖线—横线”小节标）
+   - h6：不加粗、棕褐色小字 + 文字下方 1px 黄色虚线（虚线只跟文字宽度），像书里的注脚小标题
+   注意：层级提示占用 h5:before / h6:before，这里只用边框 / 背景，不碰伪元素。 */
+#write h5 {
+    font-family: var(--head) !important;
+    font-variant: small-caps;
+    font-weight: 700 !important;
+    font-style: normal;
+    color: var(--red) !important;
+    font-size: 1.12em !important;
+    letter-spacing: .4px;
+    line-height: 1.3 !important;
+    border-left: 3pt solid var(--yellow);
+    padding-left: .5em;
+    margin-block-start: 1.15em;
+    margin-block-end: .35em;
+}
+
+#write h6 {
+    width: fit-content;
+    font-family: var(--head) !important;
+    font-weight: 600 !important;
+    font-style: normal;
+    font-size: .96em !important;
+    letter-spacing: .6px;
+    line-height: 1.15 !important;
+    color: var(--red) !important;
+    background: none !important;
+    border: 0 !important;
+    border-bottom: 1px dashed rgba(201, 173, 106, .95) !important;
+    border-radius: 0 !important;
+    padding: 0 1px 1px !important;
+    text-decoration: none !important;
+    margin-block-start: 1.05em;
+    margin-block-end: .5em;
+}
+
+/* 4.8 引用块嵌套底色
+   原主题对「所有嵌套层」都套同一条 rgba(255,255,255,.5)：
+   一层是 --green，二层叠成近白，三层再叠就是纯白，过渡不均匀。
+   这里按层级给出绿 → 白 的阶梯色（约 35% / 65% / 85% / 95% 白），每层都有区别、越深越淡。 */
+#write blockquote {
+    background-color: var(--green) !important;
+}
+#write blockquote blockquote {
+    background-color: #ebeed7 !important;
+}
+#write blockquote blockquote blockquote {
+    background-color: #f4f6e9 !important;
+}
+#write blockquote blockquote blockquote blockquote {
+    background-color: #fafbf6 !important;
+}
+#write blockquote blockquote blockquote blockquote blockquote {
+    background-color: #fdfefc !important;
+}
