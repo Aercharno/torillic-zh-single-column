@@ -3,11 +3,12 @@
 
 背景：Typora 导出 HTML 时会
   1. 把主题里的图片 / 背景写成 `file:///C:/Users/<你>/AppData/.../themes/torillic/...` 本机绝对路径，
-     拷到别的设备就打不开（木纹背景消失、纸纹失效、钱币图标丢失）；
+     拷到别的设备就打不开（木纹背景消失、纸纹失效）；
   2. 不导出主题的 `@font-face`，只留下 CSS 字体名，任何设备上都会退回系统默认字体。
 
 本脚本读取导出的 HTML 和仓库里的 `torillic/assets`，把上述本机绝对路径替换为 data URI，
-并注入 13 个主题字体的 `@font-face`（woff2 也以 data URI 内嵌），输出单个自包含 HTML。
+并注入 13 个主题字体的 `@font-face`（woff2 也以 data URI 内嵌）；同时把正文里插入的本地图片
+（相对路径、绝对路径或 file:/// 形式）也内嵌为 data URI，输出单个自包含 HTML。
 
 用法（在仓库根目录或任意目录）：
   python tools/portable_html.py "D:\\path\\to\\导出的文件.html"
@@ -19,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import html as html_mod
 import mimetypes
 import re
 import sys
@@ -45,6 +47,8 @@ FONT_FACES = [
 
 FILE_URL_RE = re.compile(r"file:///[^\"')\s]+")
 IMPORT_RE = re.compile(r"@import\s+url\(\s*[\"']?file:///[^)]*?[\"']?\s*\)\s*;?")
+# 正文里的图片标签：<img ... src="...">（保留前面属性与引号，只替换 src 值）
+IMG_SRC_RE = re.compile(r'(<img\b[^>]*?\bsrc\s*=\s*)(["\'])(.*?)\2', re.I | re.S)
 
 
 def data_uri(path: Path) -> str:
@@ -73,6 +77,23 @@ def font_css(assets: Path) -> str:
     return f'<style id="embedded-fonts">{css}</style>\n'
 
 
+def resolve_local_image(raw: str, html_dir: Path) -> Path | None:
+    """把 <img src> 的值解析成磁盘上的本地文件路径；不是本地图片或找不到则返回 None。"""
+    s = html_mod.unescape(raw.strip())
+    if not s or s.startswith(("data:", "http://", "https://", "//", "blob:", "#")):
+        return None
+    s = s.split("#", 1)[0].split("?", 1)[0]
+    if s.lower().startswith("file:///"):
+        s = unquote(s[8:])
+        s = re.sub(r"^/([A-Za-z]:)", r"\1", s)       # file:///C:/... -> C:/...
+    else:
+        s = unquote(s)
+        if not (re.match(r"^[A-Za-z]:[\\/]", s) or s.startswith("\\\\") or s.startswith("/")):
+            s = str((html_dir / s).resolve())
+    p = Path(s)
+    return p if p.is_file() else None
+
+
 def find_assets() -> Path | None:
     """从脚本所在目录向上逐级查找 torillic/assets，找不到再从当前工作目录向上找。"""
     starts = [Path(__file__).resolve().parent, Path.cwd().resolve()]
@@ -85,7 +106,7 @@ def find_assets() -> Path | None:
 
 
 def build_index(assets: Path) -> dict[str, Path]:
-    """文件名 -> 资产路径（主题里的图片名都唯一：torillic-bg.jpg / copper.png ...）"""
+    """文件名 -> 资产路径（主题里的图片名都唯一：torillic-bg.jpg / paper-texture.png ...）"""
     idx: dict[str, Path] = {}
     for p in assets.rglob("*"):
         if p.is_file() and p.suffix.lower() in (".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"):
@@ -153,6 +174,23 @@ def main() -> int:
 
     html, n_img = FILE_URL_RE.subn(repl, html)
 
+    # 2b) 正文里的本地图片（相对路径 / 本地绝对路径 / file:///）：同样内嵌为 data URI
+    n_doc_img = 0
+    missing_imgs: list[str] = []
+
+    def repl_img(m: re.Match[str]) -> str:
+        nonlocal n_doc_img
+        raw = m.group(3)
+        path = resolve_local_image(raw, src.parent)
+        if path is None or path.suffix.lower() not in (".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".bmp", ".ico", ".avif"):
+            if not raw.strip().lower().startswith(("data:", "http://", "https://", "//", "blob:", "#")):
+                missing_imgs.append(raw)
+            return m.group(0)
+        n_doc_img += 1
+        return f"{m.group(1)}{m.group(2)}{data_uri(path)}{m.group(2)}"
+
+    html = IMG_SRC_RE.sub(repl_img, html)
+
     # 3) 字体：注入 @font-face（woff2 -> data URI）
     n_fonts = 0
     if 'id="embedded-fonts"' not in html:
@@ -168,13 +206,19 @@ def main() -> int:
     left = FILE_URL_RE.findall(html)
     size = out_html.stat().st_size
     print(f"输出: {out_html}  ({size / 1048576:.2f} MiB)")
-    print(f"图片替换: {n_img} 处；移除本机 @import: {n_import} 处；注入字体: {n_fonts} 个")
+    print(f"图片替换: 主题资源 {n_img} 处 + 正文图片 {n_doc_img} 处；移除本机 @import: {n_import} 处；注入字体: {n_fonts} 个")
     if left:
         print(f"  [warn] 仍有 {len(left)} 处 file:/// 引用未处理（可能是主题之外的本地文件）:")
         for u in left[:5]:
             print("    ", u)
     if warn_missing:
-        print(f"  [warn] 以下引用的资源在 assets 里找不到，保持原样: {sorted(warn_missing)}")
+        print(f"  [warn] 以下引用的主题资源在 assets 里找不到，保持原样: {sorted(warn_missing)}")
+    if missing_imgs:
+        print(f"  [warn] 以下正文图片找不到对应文件（按导出 HTML 所在目录解析），保持原样:")
+        for u in sorted(set(missing_imgs))[:10]:
+            print("    ", u)
+        print("  [提示] 请把导出的 HTML 放到图片所在的目录（通常是 Markdown 源文件所在目录），")
+        print("         再重新运行本脚本即可内嵌正文图片；也可把图片文件夹一起拷到 HTML 旁边。")
     return finish(0)
 
 

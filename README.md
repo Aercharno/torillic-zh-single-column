@@ -7,12 +7,12 @@
 ## 安装
 
 1. 打开 [Releases](https://github.com/Aercharno/typora-torillic-zh-single-column/releases/latest)，下载最新版本的 `torillic-zh-vX.Y.Z.zip`；
-2. 解压后，把其中的 `torillic.css`、`torillic.user.css` 和 `torillic/` 文件夹复制到 Typora 主题目录（偏好设置 → 外观 → 打开主题文件夹）；
+2. 解压后，把 `torillic.css` 和 `torillic/` 文件夹复制到 Typora 主题目录（偏好设置 → 外观 → 打开主题文件夹）；
 3. 重启 Typora，在「主题」菜单里选择 **Torillic**。
 
 ## 与原版的区别
 
-以原版发布包（[TEParsons/typora-torillic](https://github.com/TEParsons/typora-torillic) 的 `build` 分支 / Release）为基准。配色、5e 风格引述框、表格、钱币图标等原版设计均保留，主要改动如下。
+以原版发布包（[TEParsons/typora-torillic](https://github.com/TEParsons/typora-torillic) 的 `build` 分支 / Release）为基准。配色、5e 风格引述框、表格等原版设计均保留，主要改动如下。
 
 ### 排版
 
@@ -24,7 +24,7 @@
 | 正文字号 / 行距 | 12pt / 约 1.43 | `--fs-body` 18px / `--lh-body` 1.55 |
 | 标题字号 | 绝对 pt（36 / 28 / 24 / 18 / 14 / 12pt） | 跟随正文的 em 倍数（2.2 / 1.8 / 1.5 / 1.3 / 1.12 / 1） |
 | 代码字号 | 0.9rem | 0.92em，跟随正文字号 |
-| 分页符 | 空 `h1` 强制分页、空 `h3` 绿色分页标记 | 屏幕上取消，退化为普通间距（打印 / 导出 PDF 仍保留） |
+| 分页符 | 空 `h1` 强制分页、空 `h3` 强制分栏并带绿色标记 | 屏幕上取消分页 / 分栏与标记，空标题退化为普通空行（打印 / 导出 PDF 仍保留） |
 | 分隔线 `hr` | 8cm 宽的左侧红条 | 居中的黄色水平分隔线 |
 | 图片 | 依赖负外边距排版 | 居中显示、不超出正文宽度；长公式 / 长代码自动换行不溢出 |
 
@@ -35,13 +35,18 @@
 - **中文字体**：内置思源宋体 Noto Serif SC，中文由思源宋体渲染，英文仍为 Alegreya（正文）/ Crimson Text（标题）。
 - **代码字体**：行内代码与代码块统一为 `Source Code Pro` + 思源宋体中文回退，两者表现一致；行内代码另加浅绿纸片底与细红边，和正文一眼区分。
 - **字体变量兜底**：`--head` / `--body` / `--mono` 均补上思源宋体回退，避免个别元素里的中文掉到系统默认字体。
+- **代码块行号**：行号栏固定宽度并右对齐，两位数 / 三位数（到 999 行）也能正常显示，不再因 CodeMirror 测宽的字体差异折行重叠。
 
 ### 界面与内容元素
 
 - **搜索 / 替换面板**、**右侧滚动条**：改为实色纸面底与深棕文字 / 主题黄滑块，不再透出木纹导致看不清。
 - **底部按钮**（侧边栏开关、源码模式、拼写检查、字数统计）：做成米色纸片小标签常显，悬停变黄底，不铺整条底栏。
+- **顶部标题栏**：改成暖纸底色 + 深棕文字，高度补齐到 28px，消除原版与正文之间的细白条。
+- **侧边栏（大纲 / 文件）**：整条铺满与正文同款的米色纸面与纸纹，四周加做旧焦边；大纲用树形竖线体现层级，当前标题为淡黄底 + 左侧红条、悬停淡绿，顶部有带菱形的装饰分隔线；「文件」页签的选中 / 悬停配色与大纲统一，文件列表文字改为深棕。
+- **侧边栏拖动条**：悬停显示主题黄竖条，拖动参考线为亮黄色虚线（原版分别是蓝色和半透明灰虚线）。
 - **YAML 头信息**：纸面绿底 + 深棕等宽字 + 红色左边线，替换原来的灰底。
-- **[TOC] 目录**：淡绿纸片卡片（红色左边线、圆角、悬停变红），和正文区分开。
+- **[TOC] 目录**：淡绿纸片卡片（红色左边线、圆角、悬停变红），和正文区分开；聚焦目录时出现的工具条也改成同款配色并与卡片对齐。
+- **标题内的链接**：带黄色下划线，悬停变主题紫（原版与标题文字完全一样，看不出是链接）。
 - **标题层级提示**：光标悬停或点击标题时，左侧显示当前级别（h1–h6）的小标签；原版只有 h3–h6 且是淡灰色。
 - **GitHub 警告框**（`[!NOTE]` 等五种）：改为带类型色底色与白字标题小标签的纸面提示卡片。
 - **五、六级标题**：h5 为红色小型大写 + 左侧黄色竖线，h6 为红色小字 + 文字下方黄色虚线。
@@ -51,14 +56,14 @@
 
 ### 导出
 
-- **导出 HTML**：木纹背景铺满页面、侧边栏透明化、内容固定 21cm 居中，并修复长公式 / 长代码溢出。
+- **导出 HTML**：木纹背景铺满页面，大纲目录改为固定在左上角的米色纸页（与编辑器侧边栏同款纸面、树形竖线与层级配色，视口 ≤ 1320px 时自动隐藏），内容固定 21cm 居中，并修复长公式 / 长代码溢出。
 - **打印 / PDF**：清零正文容器上下左右的内外边距。
 
 跨设备用法、大纲与页边距等注意点见 [导出说明](EXPORT.md)。
 
 ## 微调
 
-屏幕显示相关的变量集中在 `torillic.user.css` 的 `:root` 里：
+屏幕显示相关的变量集中在 `torillic.css` 的 `:root` 里：
 
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
@@ -72,14 +77,12 @@
 
 ```
 .
-├── torillic.css          # 主题入口（Typora 主题列表里选的 torillic），@import 主题本体
-├── torillic.user.css     # 用户级自定义 CSS（中文 / 单栏 / 字号 / 界面与元素修复等覆盖）
+├── torillic.css          # 主题全部样式（单文件：基础样式 + 本改版覆盖与修复）
 ├── preview.jpg           # 主题预览图（README 顶部），截自 examples/theme-demo.md
 ├── examples/
 │   └── theme-demo.md     # 排版示例文档，用于预览与截图
 ├── torillic/
-│   ├── torillic.css      # 主题本体（原版 + 导出/打印相关增补）
-│   └── assets/           # 字体、图片、钱币图标等；attrib.json 记录各素材出处与授权
+│   └── assets/           # 字体、图片等；attrib.json 记录各素材出处与授权
 ├── tools/
 │   ├── portable_html.py  # 导出 HTML 便携化后处理脚本
 │   └── portable-html.md  # 该脚本的详细用法说明
@@ -91,7 +94,8 @@
 
 ## 仓库与工程
 
-- 采用发布包布局：根目录 `torillic.css` + `torillic.user.css` + `torillic/`，clone 后可直接复制到主题目录（原版 `main` 只是 CI 打包仓库）。
+- 采用发布包布局：根目录 `torillic.css` + `torillic/assets/`，clone 后可直接复制到主题目录（原版 `main` 只是 CI 打包仓库）。
+- 已将原主题本体、入口与用户覆盖（`torillic.user.css`）合并为单个 `torillic.css`，不再区分 `user.css`。
 - 移除原版 CI 与占位文件 `torillic.stub`，删除遗留的 `torillic/torillic.user.css`。
 - 新增排版示例 [`examples/theme-demo.md`](examples/theme-demo.md) 与预览图 `preview.jpg`。
 - `attrib.json` 补充 Noto Serif SC 的出处与 SIL OFL 1.1 授权，并附 `OFL.txt`。
@@ -100,7 +104,7 @@
 
 ## 发布新版本（维护者）
 
-发布包就是 Typora 主题目录需要的三个条目，打成一个 zip 即可：
+发布包就是 Typora 主题目录需要的两个条目（`torillic.css` + `torillic/`），打成一个 zip 即可：
 
 ```bash
 mkdir -p dist
@@ -108,7 +112,7 @@ python - <<'EOF'
 import zipfile, os
 out = "dist/torillic-zh-vX.Y.Z.zip"
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-    z.write("torillic.css"); z.write("torillic.user.css")
+    z.write("torillic.css")
     for root, dirs, files in os.walk("torillic"):
         for f in files:
             p = os.path.join(root, f)

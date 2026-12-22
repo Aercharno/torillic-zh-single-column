@@ -1,4 +1,642 @@
-@import url("torillic/torillic.css");
+/* Torillic（中文 / 单栏改版）— 完整主题样式
+   已将原「主题本体（torillic/torillic.css）+ 入口（torillic.css）+ 用户覆盖（torillic.user.css）」
+   合并为单个文件，路径统一相对于主题目录根（torillic/assets/...）。 */
+
+/** Load fonts from files **/
+/* Crimson Text (headings) */
+@font-face {
+  font-family: "Crimson Text";
+  src: url('torillic/assets/fonts/CrimsonText/CrimsonText-Regular.woff2') format('woff2');
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Crimson Text";
+  src: url('torillic/assets/fonts/CrimsonText/CrimsonText-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Crimson Text";
+  src: url('torillic/assets/fonts/CrimsonText/CrimsonText-Bold.woff2') format('woff2');
+  font-weight: 700;
+}
+@font-face {
+  font-family: "Crimson Text";
+  src: url('torillic/assets/fonts/CrimsonText/CrimsonText-BoldItalic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+}
+/* Alegreya (body) */
+@font-face {
+  font-family: "Alegreya";
+  src: url('torillic/assets/fonts/Alegreya/Alegreya-Regular.woff2') format('woff2');
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Alegreya";
+  src: url('torillic/assets/fonts/Alegreya/Alegreya-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Alegreya";
+  src: url('torillic/assets/fonts/Alegreya/Alegreya-Bold.woff2') format('woff2');
+  font-weight: 700;
+}
+@font-face {
+  font-family: "Alegreya";
+  src: url('torillic/assets/fonts/Alegreya/Alegreya-BoldItalic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+}
+/* Source Code Pro (mono) */
+@font-face {
+  font-family: "Source Code Pro";
+  src: url('torillic/assets/fonts/SourceCodePro/SourceCodePro-Regular.woff2') format('woff2');
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Source Code Pro";
+  src: url('torillic/assets/fonts/SourceCodePro/SourceCodePro-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Source Code Pro";
+  src: url('torillic/assets/fonts/SourceCodePro/SourceCodePro-Bold.woff2') format('woff2');
+  font-weight: 700;
+}
+@font-face {
+  font-family: "Source Code Pro";
+  src: url('torillic/assets/fonts/SourceCodePro/SourceCodePro-BoldItalic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+}
+
+
+:root {
+  font-family: var(--body);
+  font-size: 12pt;
+
+  --offwhite: #fcf5e5;
+  --green: #e0e5c1;
+  --yellow: #c9ad6a;
+  --red: #822000;
+  --purple: #704cd9;
+}
+
+
+/** Background **/
+.torillic-background,  /* generic HTML */
+content, .typora-export-content  /* typora */
+{
+  display: block;
+  background-image: url("torillic/assets/torillic-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+@media print {
+  /* hide the background when printing */
+  .torillic-background,  /* generic HTML */
+  content, .typora-export-content  /* typora */ 
+  {
+    position: relative;
+    background: none;
+    overflow-y: visible;
+  }
+}
+
+/** Header (web only) **/
+.torillic-header {
+  display: grid;
+  place-items: center;
+  width: 21cm;
+  margin: auto;
+}
+
+.torillic-header h1, 
+.torillic-header h3, 
+.torillic-header a,
+.torillic-header a:hover {
+  color: white;
+}
+
+.torillic-header h1 {
+  text-align: center;
+  font-size: 5rem;
+  text-shadow: 1mm 1mm 2mm rgba(0, 0, 0, 0.5);
+  margin-top: 0;
+}
+
+/* Navigation */
+nav {
+  display: grid;
+  grid-auto-flow: column;
+  place-items: center;
+  gap: 1cm;
+  font-family: var(--head);
+  font-size: 1.5rem;
+}
+nav a, 
+nav a:visited {
+  font-weight: normal;
+  text-decoration: underline var(--yellow);
+}
+nav a:hover {
+  text-decoration-color: var(--green);
+}
+nav a.current {
+  font-weight: bold;
+}
+
+/** Page **/
+.torillic-page,  /* generic HTML */
+#write, #typora-source  /* typora */ 
+{
+  position: relative;
+  margin: 4rem auto;
+  width: 21cm;
+  min-height: 80vh;
+  padding: 2cm;
+  overflow-y: hidden;
+  box-shadow:
+    inset 0cm -0cm 0.1cm 0.05cm rgba(0, 0, 0, 0.1),
+    1cm 1cm 1cm 1cm rgba(0, 0, 0, 0.5);
+  transform-style: preserve-3d;
+  background-image: url("torillic/assets/paper-texture.png");
+  background-color: var(--offwhite);
+}
+.torillic-page:first-child, /* generic HTML */
+.torillic-page > *:first-child,
+#write:first-child,  /* typora */
+#write > *:first-child,
+#typora-source:first-child,
+#typora-source > *:first-child
+{
+  margin-block-start: 0;
+}
+@media print {
+  /* Don't style the page when printing */
+  .torillic-page,  /* generic HTML */
+  #write, #typora-source  /* typora */ 
+  {
+    background-image: none;
+    box-shadow: none;
+  }
+}
+
+/** Headings **/
+
+/* All headings */
+h1, 
+h2, 
+h3, 
+h4, 
+h5, 
+h6 {
+  margin-block-end: 2pt;
+  margin-block-start: 1em;
+  line-height: 1em;
+  break-inside: avoid;
+  break-after: avoid;
+}
+h1 + i,
+h2 + i,
+h3 + i,
+h4 + i,
+h5 + i,
+h6 + i {
+  break-after: avoid;
+}
+h1 a,
+h2 a,
+h3 a,
+h4 a,
+h5 a,
+h6 a {
+  text-decoration: none;
+}
+/* Major headings */
+h1, h2, h3, h4 {
+  font-family: var(--head);
+  font-weight: 700;
+  font-variant: small-caps;
+  color: var(--red);
+}
+/* Each heading */
+h1 {
+  font-size: 36pt;
+  column-span: all;
+  break-before: page;
+}
+h2 {
+  font-size: 28pt;
+  column-span: all;
+}
+h3 {
+  font-size: 24pt;
+}
+h4 {
+  font-size: 18pt;
+  border-bottom: 1pt solid var(--yellow);
+}
+h5 {
+  font-size: 14pt;
+}
+h6 {
+  font-size: 12pt;
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-color: var(--yellow);
+}
+
+hr {
+  /* Common to all hr's */
+  border-top: 2pt solid transparent;
+  border-bottom: 2pt solid transparent;
+  border-left-style: solid;
+  border-left-color: var(--red);
+  column-span: none;
+
+  /* Top-level hr (aka page delineator) */
+  border-left-width: 8cm;
+  margin-top: 18pt;
+  margin-bottom: 18pt;
+}
+
+blockquote hr {
+  /* Within a blockquote */
+  border-left-width: 6cm;
+  margin-top: 2pt;
+  margin-bottom: 2pt;
+}
+
+/** Body **/
+p {
+  margin-block-start: 2pt;
+  break-inside: avoid;
+}
+
+strong, b {
+  color: var(--red);
+}
+
+a {
+  color: var(--text-color);
+  text-decoration-color: var(--yellow);
+}
+a:visited {
+  text-decoration-color: var(--green);
+}
+a:hover {
+  color: var(--text-color);
+  text-decoration-color: var(--purple);
+}
+h1 a,
+h2 a,
+h3 a,
+h4 a,
+strong a {
+  color: var(--red);
+}
+
+del {
+  text-decoration-color: var(--red);
+}
+
+mark {
+  background-color: var(--green);
+}
+
+code, pre {
+  font-family: var(--mono);
+  white-space: pre-wrap;
+}
+
+ol, ul {
+  padding-left: 1rem;
+}
+
+li::marker {
+  font-weight: 700;
+  color: var(--red);
+}
+
+/** Tables **/
+table {
+  break-inside: avoid;
+  border-collapse: collapse;
+  width: 100%;
+  text-align: center;
+}
+
+thead, th {
+  font-weight: 700;
+}
+
+tbody tr:nth-child(odd) {
+  background-color: var(--green);
+}
+
+blockquote tbody tr:nth-child(odd), pre blockquote tbody tr:nth-child(odd) {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+td, th {
+  padding: 3pt 6pt;
+}
+
+/** Blocks **/
+
+blockquote {
+  background-color: var(--green);
+  padding: 12pt;
+  border-top: 3pt solid var(--red);
+  border-bottom: 3pt solid var(--red);
+  margin: 1rem 0;
+}
+
+blockquote blockquote {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+pre,  /* generic HTML */
+.md-fences,  /* typora */
+.md-meta-block 
+{
+    background: var(--green);
+    padding: 12pt;
+    break-inside: avoid;
+    white-space: normal;
+}
+
+/** Images **/
+
+img {
+  max-width: 100%;
+  background-image: url(torillic/assets/splash.png);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  padding: 5mm;
+  margin: -5mm;
+}
+
+img.torillic-no-splash {
+  background-image: none;
+}
+
+/** Manual breaking **/
+
+/* column (can use a blank h3) */
+.break-column-before {
+  break-before: column;
+}
+.break-column-after {
+  break-after: column;
+}
+h3:empty {
+  break-before: column;
+  margin: 0;
+  line-height: 0;
+}
+h3:empty + * {
+  margin-top: 0;
+}
+/* page (can use a blank h1) */
+.break-page-before {
+  break-before: page;
+  column-span: all;
+}
+.break-page-after {
+  break-after: page;
+  column-span: all;
+}
+h1:empty {
+  break-before: page;
+  margin: 0;
+  line-height: 0;
+}
+h1:empty + * {
+  margin-top: 0;
+}
+
+/** Export **/
+@media print {
+    body {
+      min-height: 0;
+      margin: 0;
+      overflow-y: visible;
+      background: none;
+    }
+
+ /* 新增：去掉页面容器内外边距 */
+  .torillic-page,
+  #write,
+  #typora-source {
+    margin: 0;
+    padding: 0;
+  }
+}
+@media print and (max-width: 14cm) {
+  #write, #typora-source {
+    column-count: 1;
+    margin: 1cm;
+    column-width: 100%;
+    width: 100%;
+  }
+}
+
+
+/* ===== 仅对导出的 HTML 生效的侧边栏与背景修复 ===== */
+
+/* 只在导出模式下，给 body 套上连续木纹 */
+body.typora-export-show-outline {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 100vh;
+  background: url("torillic/assets/torillic-bg.jpg") center/cover fixed !important;
+}
+
+/* 去除导出内容区可能多余的双重背景 */
+body.typora-export-show-outline .typora-export-content {
+  background: transparent !important;
+}
+
+/* 导出 HTML 的大纲侧边栏：与编辑器侧边栏一致的「纸面」风格
+   原来的透明浮层改为一整张固定在左上角的米色纸页（与正文同款 --offwhite + 纸纹），
+   深棕 / 暗红文字、树形竖线、悬停淡绿；窄窗口下自动隐藏，避免压到正文纸面。 */
+.typora-export-sidebar {
+  position: fixed !important;
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 240px !important;
+  max-width: 240px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  z-index: 1000;
+  background-color: var(--offwhite) !important;
+  background-image: url("torillic/assets/paper-texture.png") !important;
+  background-repeat: repeat !important;
+  border: none !important;
+  border-right: 1px solid rgba(43, 29, 18, .38) !important;
+  border-radius: 0 !important;
+  box-shadow: 2px 0 8px rgba(15, 8, 4, .38),
+              inset 0 0 18px rgba(150, 112, 60, .20),
+              inset 12px 0 16px -14px rgba(120, 82, 38, .30),
+              inset -12px 0 16px -14px rgba(120, 82, 38, .30) !important;
+  color: #2b1d12 !important;
+  font-size: 0.92em !important;
+  text-shadow: none !important;
+}
+
+/* 内部大纲容器：取消 Typora 默认的 fixed / 固定 240px 宽 / 60px 顶距，交给外层纸页滚动 */
+.typora-export-sidebar .outline-content {
+  position: static !important;
+  width: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  margin: 0 !important;
+  padding: 12px 10px 16px !important;
+  background: transparent !important;
+  font-size: inherit !important;
+}
+
+/* 顶部「目录」标题 */
+.typora-export-sidebar .outline-content::before {
+  content: "目 录";
+  display: block;
+  text-align: center;
+  color: var(--red);
+  font-family: var(--head), 'Noto Serif SC', serif;
+  font-weight: 700;
+  font-size: 1.02em;
+  letter-spacing: .18em;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(107, 74, 43, .35);
+}
+
+/* 树形层级：竖线连到父级折叠箭头下方 */
+.typora-export-sidebar .outline-item-wrapper > .outline-item {
+  padding-left: 0 !important;
+}
+.typora-export-sidebar .outline-children {
+  margin-left: .5rem !important;
+  padding-left: .55rem !important;
+  border-left: 1px solid rgba(107, 74, 43, .34) !important;
+}
+
+/* 条目 */
+.typora-export-sidebar .outline-item {
+  color: #3a2a1b !important;
+  line-height: 1.55 !important;
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+  padding-right: 6px !important;
+  margin: 1px 0 !important;
+  border-radius: 4px !important;
+}
+.typora-export-sidebar .outline-item:hover {
+  background: rgba(224, 229, 193, .72) !important;
+  color: var(--red) !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+}
+.typora-export-sidebar .outline-label,
+.typora-export-sidebar .outline-label:hover {
+  color: inherit !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+}
+
+/* 层级配色：与编辑器侧边栏一致 */
+.typora-export-sidebar .outline-h1 > .outline-item .outline-label {
+  font-family: var(--head), 'Noto Serif SC', serif !important;
+  font-weight: 700 !important;
+  color: var(--red) !important;
+}
+.typora-export-sidebar .outline-h2 > .outline-item .outline-label {
+  font-weight: 700 !important;
+  color: #5c3c1c !important;
+}
+.typora-export-sidebar .outline-h3 > .outline-item .outline-label {
+  font-size: .95em !important;
+  font-weight: 600 !important;
+  color: #5c3c1c !important;
+}
+.typora-export-sidebar .outline-h4 > .outline-item .outline-label,
+.typora-export-sidebar .outline-h5 > .outline-item .outline-label,
+.typora-export-sidebar .outline-h6 > .outline-item .outline-label {
+  font-size: .91em !important;
+  font-weight: 600 !important;
+  color: #6b4a2a !important;
+}
+.typora-export-sidebar .outline-expander {
+  color: #8a6a45 !important;
+}
+
+/* 窄窗口：目录隐藏，避免不透明的纸页压住正文 */
+@media screen and (max-width: 1320px) {
+  body.typora-export-show-outline .typora-export-sidebar {
+    display: none !important;
+  }
+}
+
+/* 保持 Typora 原有的 flex 居中布局，并锁死纸张宽度
+   注意：Typora 基础样式对带大纲的导出页写了 `.typora-export-show-outline #write { flex: 2 1 0% }`，
+   flex-basis 为 0 时 flex 容器会忽略 width，把 #write 拉伸到整个 .typora-export-content（最宽 1440px），
+   导致纸面占满、压到侧边栏。这里必须同时用 flex: 0 0 21cm 把 flex-basis 定死。 */
+.typora-export-content {
+  display: flex !important;
+  justify-content: center !important;
+}
+
+#write {
+  flex: 0 0 21cm !important;
+  width: 21cm !important;
+  max-width: 21cm !important;
+  min-width: 21cm !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* 修复长公式和长代码导出后溢出 */
+.mathjax-block,
+.katex-display,
+.katex,
+.MathJax,
+.MathJax_Display,
+pre,
+code,
+.md-fences {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  word-wrap: break-word !important;
+  white-space: pre-wrap !important;
+  box-sizing: border-box !important;
+}
+
+/* 如果使用的是 MathJax 的 SVG 输出，额外控制 */
+.MathJax_SVG_Display {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+}
+
+/* 保护整个纸张内的任何块级元素不溢出 */
+#write * {
+  max-width: 100%;
+}
+
+/* ==================== 原入口 torillic.css 中的增补规则 ==================== */
 
 /* make visual indicators of column/page breaks in Typora */
 h1:empty {
@@ -14,12 +652,9 @@ h3:before {
 /* style source code view */
 #typora-source {
   font-family: var(--mono) !important;
-  column-count: 1 !important;
-  column-width: auto !important;
 }
 /* style typewriter mode view */
 .ty-on-typewriter-mode #write {
-  column-count: 1;
   padding-bottom: 50%;
 }
 /* dim image splash in focus mode */
@@ -38,8 +673,926 @@ img {
   width: auto;
 }
 
-/** Interface **/
-.native-window #md-searchpanel {
-  background: var(--green);
-  border-bottom: 2pt solid var(--red);
+/* ==================== 本改版的覆盖与修复样式（原 torillic.user.css） ==================== */
+
+/* 加载中文字体 */
+@font-face {
+    font-family: "Noto Serif SC";
+    src: url('torillic/assets/fonts/NotoSerifSC/noto-serif-sc-chinese-simplified-500-normal.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+}
+
+/* 强制将中文字体插入到正文和标题的字体栈中 */
+body, #write, h1, h2, h3, h4, h5, h6, p, div, li {
+    font-family: 'Alegreya', 'Crimson Text', 'Noto Serif SC', serif !important;
+}
+
+/* 代码（行内 `code` 与围栏代码块）统一用等宽字体。
+   注意：上面那条全局规则带 div + !important，而 Typora 的围栏代码块
+   内部是一层层 div（.md-fences / CodeMirror 行），会被它连英文一起覆盖成
+   正文字体 Alegreya（中文则成了 Noto Serif SC）。这里用更高优先级改回来，
+   让行内代码和代码块表现一致：英文 Source Code Pro，中文用 Noto Serif SC 兜底。
+   若想让代码里的中文用系统字体（微软雅黑），把下面的 'Noto Serif SC' 换成 'Microsoft YaHei'。 */
+#write .md-fences,
+#write .md-fences *,
+#write pre,
+#write code,
+#write kbd {
+    font-family: var(--mono) !important;
+}
+
+/* 行内代码（`…`）外观：中文回退到思源宋体后字形和正文接近，光靠字体分不出来，
+   这里给它加一块浅绿纸片底 + 细红边，让人一眼看出是代码（颜色取自主题 --green / --red）。 */
+#write code {
+    background: rgba(224, 229, 193, .72) !important;   /* --green #e0e5c1 的浅色 */
+    border: 1px solid rgba(130, 32, 0, .28) !important;
+    border-radius: 4px;
+    padding: 0.05em 0.4em;
+    margin: 0 0.12em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+/* 兜底：如果代码块内部出现 <code>（如导出 HTML 的 pre > code），不要重复套小标签 */
+#write pre code {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+}
+
+/* ============================================================
+   单栏模式：把 Torillic 的双栏（先左后右）改回从上到下
+   原主题在 #write 上设了 column-count: 2 / column-width: 8cm，
+   这里统一覆盖为单栏，并中和所有只在双栏下成立的规则。
+   ============================================================ */
+
+/* 1. 核心：只保留一栏 */
+#write,
+#typora-source,
+.torillic-page {
+    column-count: 1 !important;
+    column-width: auto !important;
+    column-gap: normal !important;
+    column-rule: none !important;
+}
+
+/* 2. h1 / h2 原本横跨两栏，单栏下取消跨栏设定 */
+#write h1, #write h2, #write h3,
+#write h4, #write h5, #write h6 {
+    column-span: none !important;
+}
+
+/* 2b. 屏幕阅读时去掉强制分页 / 分栏（打印/导出 PDF 仍保留主题原本的分页行为）。
+   原主题把空 h1 当分页符（break-before: page）、空 h3 当分栏符（break-before: column）；
+   单栏下必须一并取消，否则空 h3 会触发分栏，把光标和标题标签甩到右边的「第二列」。 */
+@media screen {
+    #write h1,
+    #write h1:empty,
+    #write h3:empty,
+    #write .break-page-before,
+    #write .break-page-after,
+    #write .break-column-before,
+    #write .break-column-after {
+        break-before: auto !important;
+        break-after: auto !important;
+    }
+}
+
+/* 3. 空白 h1 / h3 原本是分页、分栏符：单栏下退化为普通空行，且去掉绿色提示线。
+   注意：这里不能把 line-height 设成 0 —— 空标题正是 Ctrl+1 之后等待输入的位置，
+   行高为 0 会让光标/输入法落在零高度行里，出现文字跑到标题上方、退格和方向键失灵的问题。 */
+#write h1:empty,
+#write h3:empty {
+    border-bottom: none !important;
+    margin: 0.4em 0 !important;
+    line-height: 1.2 !important;
+}
+
+/* 4. hr：原主题是 8cm 宽的左侧红条（双栏视觉），改成普通水平分隔线 */
+#write hr,
+#write blockquote hr {
+    border-left-width: 0 !important;
+    border-top: 1.5pt solid var(--yellow) !important;
+    border-bottom: none !important;
+    margin: 18pt auto !important;
+}
+
+/* 5. 单栏下行宽变长，图片改为居中且不超出正文宽度 */
+#write img {
+    margin: -5mm auto !important;
+    display: block;
+}
+#write p > img:only-child {
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* ============================================================
+   放大可书写面积 + 正文字号
+   原主题：纸宽死锁 A4 21cm（794px），内边距 2cm，
+           box-sizing 为 border-box ⇒ 正文实际只有 643px 宽，且不随窗口变化；
+           正文字号 12pt=16px，标题用绝对 pt（36/28/24/18/14/12pt）。
+   现在：纸面随窗口伸缩（上限 --page-max），内边距收窄，正文放大到 --fs-body，
+         标题改为跟随正文的 em 倍数（避免 h5/h6 比正文还小）。
+   ⚠️ 仅在屏幕上生效，打印 / 导出 PDF 仍按主题原本的 A4 与字号。
+   要微调只改下面 4 个变量即可。
+   ============================================================ */
+:root {
+    --page-max: 62rem;   /* 纸面最大宽度：62rem≈992px；想更宽改 68rem，想窄改 54rem */
+    --page-pad: 1.5cm;   /* 纸面内边距：原 2cm；怕挤可回 1.8cm */
+    --fs-body: 18px;     /* 正文字号：原 16px；想再大改 19px / 20px，想小改 17px */
+    --lh-body: 1.55;     /* 行距：原 1.43；觉得太松改 1.45，觉得挤改 1.7 */
+    /* 等宽字体栈：原主题只有 'Source Code Pro'，没有中文兜底会掉到系统默认字体；
+       这里加上 Noto Serif SC 作为中文回退（英文/数字仍走 Source Code Pro） */
+    --mono: 'Source Code Pro', 'Noto Serif SC', monospace;
+    /* 主题本体的 --head / --body 只写了西文字体（'Crimson Text' / 'Alegreya'），
+       任何直接使用 var(--head) / var(--body) 的规则（如 h5、h6、页眉、导出侧边栏）里的中文
+       会因为没有兜底而掉回系统默认字体；这里统一补上 Noto Serif SC。 */
+    --head: 'Crimson Text', 'Noto Serif SC', serif;
+    --body: 'Alegreya', 'Crimson Text', 'Noto Serif SC', serif;
+}
+
+@media screen {
+    #write,
+    #typora-source {
+        width: min(calc(100% - 3rem), var(--page-max)) !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        margin: 1.5rem auto !important;
+        padding: var(--page-pad) !important;
+        font-size: var(--fs-body) !important;   /* ← 正文字号 */
+        line-height: var(--lh-body) !important; /* ← 行距 */
+    }
+
+    /* 顶部留白压缩（原 4rem + 2cm ≈ 140px 才到第一行） */
+    #write > *:first-child,
+    #typora-source > *:first-child {
+        margin-block-start: 0 !important;
+    }
+
+    /* 标题改为跟随正文等比放大（原主题用绝对 pt，会与正文脱钩：
+       正文一放大，h5 14pt / h6 12pt 反而比正文还小）。
+       现在的倍数≈原来的观感：h1 2.2 / h2 1.8 / h3 1.5 / h4 1.3 / h5 1.12 / h6 1 */
+    #write h1 { font-size: 2.2em !important; }
+    #write h2 { font-size: 1.8em !important; }
+    #write h3 { font-size: 1.5em !important; }
+    #write h4 { font-size: 1.3em !important; }
+    #write h5 { font-size: 1.12em !important; }
+    #write h6 { font-size: 1em !important; }
+
+    /* 代码块原本是 0.9rem（14.4px），正文放大后会显得太小，改为跟随正文 */
+    #write .md-fences,
+    #write pre,
+    #write code,
+    #write kbd {
+        font-size: 0.92em !important;
+    }
+}
+
+/* ============================================================
+   界面控件可读性修复：搜索面板 + 右侧滚动条
+   ------------------------------------------------------------
+   原因：Typora 内置样式里
+       #md-searchpanel        { background: inherit }
+       #md-searchpanel input  { background: inherit; color: inherit }
+   而本主题给 content 设了 background-image: 木纹图，
+   于是搜索面板连输入框一起"继承"成了木纹背景 —— 深色字压在深色木纹上，看不清。
+   右侧滚动条同理：轨道是 rgba(0,0,0,0) 全透明、滑块是 rgba(0,0,0,.3)，
+   在木纹背景上几乎不可见。
+   下面只给这两处补上实色底（不改动正文排版）。
+   ============================================================ */
+
+/* ---------- 1. 搜索 / 替换面板 ---------- */
+#md-searchpanel {
+    background: var(--offwhite) !important;         /* 与正文纸面同色 #fcf5e5，不再继承木纹 */
+    color: #2b1d12 !important;                      /* 面板文字：深棕 */
+    border-bottom: 2pt solid var(--red) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .45) !important;
+    text-shadow: none !important;
+}
+
+/* 输入框：比纸面略亮一档 + 黄细边，看得出是一格输入区，文字清晰 */
+#md-searchpanel input {
+    background: #fffdf6 !important;
+    color: #2b1d12 !important;
+    border: 1px solid var(--yellow) !important;
+    border-radius: 2px !important;
+    padding: 0 .45em !important;
+    box-shadow: none !important;
+}
+
+#md-searchpanel input:focus {
+    border-color: var(--red) !important;
+    outline: none !important;
+}
+
+#md-searchpanel input::placeholder {
+    color: rgba(43, 29, 18, .45) !important;
+}
+
+/* 面板上的文字、按钮、选项也统一到深棕，避免低对比度 */
+#md-searchpanel .btn,
+#md-searchpanel label,
+#md-searchpanel span,
+#md-searchpanel a,
+#md-searchpanel #md-search-type-label,
+#md-searchpanel #md-replace-type-label,
+#md-searchpanel #search-panel-status,
+#md-searchpanel .searchpanel-search-option-btn {
+    color: #2b1d12 !important;
+}
+
+/* 但"找不到结果"的红色提示要保留 */
+#md-searchpanel #search-panel-status .error-message {
+    color: #b3261e !important;
+}
+
+/* 已选中状态的高亮块，反色处理成红底白字 */
+#md-searchpanel .searchpanel-search-option-btn.active,
+#md-searchpanel .btn.active {
+    background-color: var(--red) !important;
+    color: var(--offwhite) !important;
+}
+
+/* ---------- 2. 右侧滚动条 ---------- */
+::-webkit-scrollbar {
+    width: 13px;
+    height: 10px;
+    background: transparent !important;
+}
+
+/* 轨道：与正文纸面同色（实色，不再透明） */
+::-webkit-scrollbar-track {
+    background: var(--offwhite) !important;
+    border-left: 1px solid rgba(130, 32, 0, .30) !important;
+}
+
+/* 滑块：主题的黄色，hover 变红 */
+::-webkit-scrollbar-thumb {
+    background: var(--yellow) !important;
+    background-clip: padding-box !important;
+    border: 3px solid transparent !important;
+    border-radius: 7px !important;
+    min-height: 40px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #b8913f !important;
+}
+
+::-webkit-scrollbar-thumb:active {
+    background: var(--red) !important;
+    border: 2px solid transparent !important;
+}
+
+::-webkit-scrollbar-corner {
+    background: transparent !important;
+}
+
+/* ---------- 3. 底部按钮（侧边栏开关 / 源码模式 / 拼写检查 / 字数统计） ----------
+   问题：Typora 默认 footer.ty-footer 是透明底、文字颜色继承 body，而本主题的
+   底层是深色木纹图 —— 深色字压在木纹上看不见，只有 hover 时 Typora 临时加浅底
+   才显出来；拼写检查、字数统计展开钮默认 opacity:0，同样只在 hover 时出现。
+   处理：不铺整条底栏，footer 保持透明，只给单个 .footer-item 按钮做成
+   「米色纸片 + 深棕字 + 红边」的小标签，直接浮在木纹上。 */
+footer.ty-footer {
+    background: transparent !important;
+    border-top: none !important;
+    color: #2b1d12 !important;
+    height: 30px !important;
+}
+
+footer.ty-footer .footer-item {
+    background: var(--offwhite) !important;
+    color: #2b1d12 !important;
+    border: 1px solid rgba(130, 32, 0, .45) !important;
+    border-radius: 4px !important;
+    height: 22px !important;
+    line-height: 20px !important;
+    padding: 0 8px !important;
+    margin: 3px 3px !important;
+    box-sizing: border-box !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+    opacity: 1 !important;
+}
+
+/* 按钮里的图标与文字统一深棕、常显（含 Typora 默认 opacity:0 的拼写检查项） */
+footer.ty-footer .footer-item * {
+    color: #2b1d12 !important;
+    opacity: 1 !important;
+}
+
+/* 悬停换成主题黄底 */
+footer.ty-footer .footer-item:hover {
+    background: var(--yellow) !important;
+    border-color: var(--red) !important;
+}
+
+/* 源码模式激活时保持黄色高亮 */
+.typora-sourceview-on footer.ty-footer #toggle-sourceview-btn {
+    background: var(--yellow) !important;
+    border-color: var(--red) !important;
+}
+
+/* ============================================================
+   4. 内容元素补全：YAML 头 / [TOC] / 标题层级提示 / 提示框 / 多级有序列表 / 甘特图
+   ============================================================ */
+
+/* 4.1 YAML 头信息（--- ... ---）
+   Typora 基础样式用 pre.md-meta-block { background:#ccc }（优先级高于主题的 .md-meta-block），
+   所以会显出灰色底；这里改成纸面绿底 + 深棕等宽字 + 红色左边线。 */
+#write pre.md-meta-block {
+    background: var(--green) !important;
+    color: #4a3520 !important;
+    border-left: 3px solid var(--red);
+    border-radius: 4px;
+    padding: 10pt 14pt !important;
+    margin: 0 0 1.2em 0;
+    font-size: 0.9em !important;
+    line-height: 1.65 !important;
+    white-space: pre-wrap !important;
+    box-shadow: inset 0 0 0 1px rgba(130, 32, 0, .12);
+}
+#write pre.md-meta-block * {
+    color: #4a3520 !important;
+}
+
+/* 4.2 [TOC] 目录：原版是裸的一段蓝字，改成淡绿纸片卡片，与正文区分 */
+#write .md-toc {
+    background: rgba(224, 229, 193, .55) !important;
+    border: 1px solid rgba(130, 32, 0, .28) !important;
+    border-left: 4px solid var(--red) !important;
+    border-radius: 6px !important;
+    padding: 8pt 14pt 8pt 12pt !important;
+    margin: 1.2em 0 !important;
+    font-size: 0.95em !important;
+    line-height: 1.42 !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .10);
+}
+#write .md-toc .md-toc-content {
+    margin: 0 !important;
+}
+#write .md-toc .md-toc-item {
+    display: block !important;
+    color: #2b1d12 !important;
+    margin: 0 !important;
+    line-height: 1.42 !important;
+}
+#write .md-toc .md-toc-inner {
+    color: inherit !important;
+    text-decoration: none !important;
+    border-bottom: 1px dotted transparent;
+    line-height: inherit !important;
+}
+#write .md-toc .md-toc-inner:hover {
+    color: var(--red) !important;
+    border-bottom-color: var(--red);
+}
+#write .md-toc .md-toc-h1 .md-toc-inner {
+    color: var(--red) !important;
+    letter-spacing: .5px;
+}
+#write .md-toc .md-toc-h2 .md-toc-inner {
+    font-weight: 600;
+}
+
+/* 4.3 标题层级提示
+   Typora 只在光标聚焦（.md-focus）h3–h6 时用 :before 画一个浅灰小标签（--heading-char-color 未定义时是 #ddd），
+   h1/h2 原生没有。这里补齐 h1/h2，同时把显示条件扩到 :hover（悬停即可看到，点击聚焦自然也在其中），
+   并统一成红棕描边 + 淡绿底的小标签，在纸上看得清。 */
+#write h1.md-focus:before, #write h1:hover:before { content: 'h1'; }
+#write h2.md-focus:before, #write h2:hover:before { content: 'h2'; }
+#write h3.md-focus:before, #write h3:hover:before { content: 'h3'; }
+#write h4.md-focus:before, #write h4:hover:before { content: 'h4'; }
+#write h5.md-focus:before, #write h5:hover:before { content: 'h5'; }
+#write h6.md-focus:before, #write h6:hover:before { content: 'h6'; }
+#write h1.md-focus:before, #write h1:hover:before,
+#write h2.md-focus:before, #write h2:hover:before,
+#write h3.md-focus:before, #write h3:hover:before,
+#write h4.md-focus:before, #write h4:hover:before,
+#write h5.md-focus:before, #write h5:hover:before,
+#write h6.md-focus:before, #write h6:hover:before {
+    position: absolute !important;
+    float: none !important;
+    left: -2.1rem !important;
+    top: .357rem !important;
+    margin: 0 !important;   /* 抵消入口段 h3:before 的 margin-top:-1cm（分页标记），否则 h3 的标签会飘到上一行 */
+    font-family: var(--mono) !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    font-variant: normal !important;   /* 抵消 h1–h5 的 small-caps，否则标签显示成 H1–H5，h6 却是小写 */
+    line-height: 1.5 !important;
+    padding: 0 4px !important;
+    color: var(--red) !important;
+    background: rgba(224, 229, 193, .92) !important;
+    border: 1px solid rgba(130, 32, 0, .5) !important;
+    border-radius: 3px !important;
+    white-space: nowrap;
+    z-index: 1;
+    pointer-events: none;
+}
+#write h5.md-focus:before, #write h5:hover:before,
+#write h6.md-focus:before, #write h6:hover:before {
+    top: 0 !important;
+}
+
+/* 4.4 GitHub 警告框（[!NOTE] / [!TIP] / [!IMPORTANT] / [!WARNING] / [!CAUTION]）
+   原版只有一条左边色条 + 彩色标题字，几乎和普通引用一样；改成带底色的纸面提示卡片，
+   标题做成对应颜色的小标签。 */
+#write .md-alert {
+    --alert-color: #2e6f9e;
+    padding: 8pt 14pt !important;
+    margin: 1em 0 !important;
+    border: 1px solid rgba(46, 111, 158, .45) !important;
+    border-left: 4px solid var(--alert-color) !important;
+    border-radius: 5px !important;
+    background: rgba(46, 111, 158, .09) !important;
+    color: inherit !important;
+}
+#write .md-alert-tip {
+    --alert-color: #3f7d4e;
+    border-color: rgba(63, 125, 78, .45) !important;
+    border-left-color: #3f7d4e !important;
+    background: rgba(63, 125, 78, .10) !important;
+}
+#write .md-alert-important {
+    --alert-color: #6b4fa0;
+    border-color: rgba(107, 79, 160, .45) !important;
+    border-left-color: #6b4fa0 !important;
+    background: rgba(107, 79, 160, .09) !important;
+}
+#write .md-alert-warning {
+    --alert-color: #b07414;
+    border-color: rgba(176, 116, 20, .5) !important;
+    border-left-color: #b07414 !important;
+    background: rgba(176, 116, 20, .11) !important;
+}
+#write .md-alert-caution {
+    --alert-color: #822000;
+    border-color: rgba(130, 32, 0, .45) !important;
+    border-left-color: #822000 !important;
+    background: rgba(130, 32, 0, .08) !important;
+}
+#write .md-alert .md-alert-text {
+    display: inline-block;
+    padding: 1px 8px !important;
+    border-radius: 3px !important;
+    background: var(--alert-color) !important;
+    color: #fffdf6 !important;
+    font-size: .82em !important;
+    font-weight: 700 !important;
+    letter-spacing: .3px;
+    line-height: 1.5 !important;
+}
+#write .md-alert .md-alert-text svg {
+    fill: #fffdf6 !important;
+}
+#write .md-alert p:first-child {
+    margin-top: 0;
+}
+#write .md-alert p:last-child {
+    margin-bottom: 0;
+}
+
+/* 4.5 多级有序列表：原来各层都显示 "1." 同款格式；
+   这里按层级切换样式：1. → a. → i. → A.（5e 手册 / 法典式分级） */
+#write ol {
+    list-style-type: decimal !important;
+    padding-left: 2.2em !important;
+}
+#write ol ol {
+    list-style-type: lower-alpha !important;
+}
+#write ol ol ol {
+    list-style-type: lower-roman !important;
+}
+#write ol ol ol ol {
+    list-style-type: upper-alpha !important;
+}
+
+/* 4.6 Mermaid 甘特图
+   Typora 对甘特图有专门的放大规则：侧边栏未固定时把它按 98vw 横向撑出纸面（#write.enable-diagrams > [mermaid-type=gantt].md-fences），
+   纸面只有 62rem 宽时会左右被裁 / 露出纸外。这里让它留在纸面内，超宽时横向滚动。 */
+#write > [mermaid-type=gantt] .md-diagram-panel,
+#write > [mermaid-type=gantt].md-focus .md-diagram-panel {
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+}
+#write.enable-diagrams > [mermaid-type=gantt].md-fences:not(.md-focus) {
+    width: 100% !important;
+    margin-left: 0 !important;
+}
+#write > [mermaid-type=gantt] .md-diagram-panel > svg {
+    display: block;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 0 auto;
+}
+
+/* 4.7 五、六级标题的区分样式
+   原版 h5 只是加粗、h6 只是下划线，层级感弱。这里：
+   - h5：Crimson Text 小型大写 + 暗红 + 左侧黄色竖线，与 h4 的黄色下划线成套（“竖线—横线”小节标）
+   - h6：600 字重暗红小字 + 文字下方 1px 黄色虚线（虚线只跟文字宽度），像书里的注脚小标题
+   注意：层级提示占用 h5:before / h6:before，这里只用边框 / 背景，不碰伪元素。 */
+#write h5 {
+    font-family: var(--head) !important;
+    font-variant: small-caps;
+    font-weight: 700 !important;
+    font-style: normal;
+    color: var(--red) !important;
+    font-size: 1.12em !important;
+    letter-spacing: .4px;
+    line-height: 1.3 !important;
+    border-left: 3pt solid var(--yellow);
+    padding-left: .5em;
+    margin-block-start: 1.15em;
+    margin-block-end: .35em;
+}
+
+#write h6 {
+    width: fit-content;
+    font-family: var(--head) !important;
+    font-weight: 600 !important;
+    font-style: normal;
+    font-size: .96em !important;
+    letter-spacing: .6px;
+    line-height: 1.15 !important;
+    color: var(--red) !important;
+    background: none !important;
+    border: 0 !important;
+    border-bottom: 1px dashed rgba(201, 173, 106, .95) !important;
+    border-radius: 0 !important;
+    padding: 0 1px 1px !important;
+    text-decoration: none !important;
+    margin-block-start: 1.05em;
+    margin-block-end: .5em;
+}
+
+/* 4.8 引用块嵌套底色
+   原主题对「所有嵌套层」都套同一条 rgba(255,255,255,.5)：
+   一层是 --green，二层叠成近白，三层再叠就是纯白，过渡不均匀。
+   这里按层级给出绿 → 白 的阶梯色（约 35% / 65% / 85% / 95% 白），每层都有区别、越深越淡。 */
+#write blockquote {
+    background-color: var(--green) !important;
+}
+#write blockquote blockquote {
+    background-color: #ebeed7 !important;
+}
+#write blockquote blockquote blockquote {
+    background-color: #f4f6e9 !important;
+}
+#write blockquote blockquote blockquote blockquote {
+    background-color: #fafbf6 !important;
+}
+#write blockquote blockquote blockquote blockquote blockquote {
+    background-color: #fdfefc !important;
+}
+/* 4.9 大纲侧边栏（与正文同款的纸面）
+   侧边栏整条铺满和正文相同的米色纸面 + paper-texture.png 纸纹，文字用正文同款深棕 / 暗红，
+   当前标题淡黄底 + 左侧红条，悬停淡绿底，和正文里的 TOC 卡片一致。
+   只影响编辑器里的侧边栏；导出 HTML 的大纲纸页另有样式（见文件前部的导出修复）。 */
+#typora-sidebar {
+    /* 文件列表（文件页签）的选中态 / 悬停 / 文字色统一成主题色：
+       选中 = 淡黄纸签 + 左侧红条 + 暗红字，与大纲当前项一致 */
+    --active-file-bg-color: rgba(201, 173, 106, .34);
+    --active-file-text-color: var(--red);
+    --active-file-border-color: var(--red);
+    --item-hover-bg-color: rgba(224, 229, 193, .72);
+    --control-text-color: #3a2a1b;
+    --control-text-hover-color: var(--red);
+    /* 整条侧边栏直接用与正文相同的米色纸面 + 纸纹铺满，不再留木纹边 */
+    background-color: var(--offwhite) !important;
+    background-image: url("torillic/assets/paper-texture.png") !important;
+    background-repeat: repeat !important;
+    background-size: auto !important;
+    border: none !important;
+    border-right: 1px solid rgba(43, 29, 18, .38) !important;
+    box-shadow:
+        2px 0 8px rgba(15, 8, 4, .38),
+        inset 0 0 22px rgba(150, 112, 60, .22),
+        inset 14px 0 18px -14px rgba(120, 82, 38, .34),
+        inset -14px 0 18px -14px rgba(120, 82, 38, .34),
+        inset 0 14px 18px -14px rgba(120, 82, 38, .28),
+        inset 0 -14px 18px -14px rgba(120, 82, 38, .28) !important;
+    color: #2b1d12 !important;
+    isolation: isolate;
+}
+
+#typora-sidebar .info-panel-tab-wrapper,
+#typora-sidebar .sidebar-osx-tab,
+#typora-sidebar .sidebar-content,
+#typora-sidebar .sidebar-content-content,
+#typora-sidebar .ty-sidebar-search-panel {
+    background: transparent !important;
+    border-color: rgba(107, 74, 43, .26) !important;
+}
+
+/* 顶部标签（文件 / 大纲） */
+#typora-sidebar .info-panel-tab-title,
+#typora-sidebar .sidebar-tab {
+    color: #6b4a2a !important;
+    font-family: var(--head), 'Noto Serif SC', serif !important;
+    letter-spacing: .06em;
+    text-transform: none !important;
+}
+#typora-sidebar .info-panel-tab:hover .info-panel-tab-title {
+    color: var(--red) !important;
+}
+.active-tab-outline #info-panel-tab-outline .info-panel-tab-title,
+.active-tab-files #info-panel-tab-file .info-panel-tab-title {
+    color: var(--red) !important;
+    font-weight: 700 !important;
+}
+#typora-sidebar .info-panel-tab-border,
+#typora-sidebar .sidebar-tab .info-panel-tab-border {
+    background-color: var(--red) !important;
+}
+
+/* 侧边栏里的搜索框 */
+#typora-sidebar input[type="search"],
+#typora-sidebar .ty-sidebar-search-panel input {
+    background: rgba(255, 252, 244, .85) !important;
+    border: 1px solid rgba(107, 74, 43, .42) !important;
+    border-radius: 4px !important;
+    color: #2b1d12 !important;
+}
+#typora-sidebar input[type="search"]::placeholder {
+    color: rgba(107, 74, 43, .62) !important;
+}
+
+/* 大纲列表 */
+#outline-content {
+    padding: 6px 8px 12px !important;
+}
+/* 层级包含关系：子级列表用一根竖线连到父级折叠箭头的中心，去掉 Typora 自带的按层级 padding */
+#outline-content .outline-item-wrapper > .outline-item {
+    padding-left: 0 !important;
+}
+#outline-content .outline-children {
+    margin-left: .5rem !important;
+    padding-left: .55rem !important;
+    border-left: 1px solid rgba(107, 74, 43, .34) !important;
+}
+#outline-content .outline-item {
+    color: #3a2a1b !important;
+    line-height: 1.55 !important;
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+    padding-right: 6px !important;
+    margin-top: 1px !important;
+    margin-bottom: 1px !important;
+    border-radius: 4px !important;
+}
+#outline-content .outline-item:hover {
+    background: rgba(224, 229, 193, .72) !important;
+    color: var(--red) !important;
+    /* Typora 默认给 :hover 加了 -28px 左右外边距 + 28px 透明边框来扩大点击区，
+       会把条目的圆角和左右留白撑破，这里还原回条目本身的边距 */
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+}
+#outline-content .outline-label,
+#outline-content .outline-label:hover,
+#outline-content .outline-item:hover .outline-label {
+    text-decoration: none !important;
+}
+/* 当前标题：与正文 TOC 卡片同款的淡黄纸签 */
+#outline-content .outline-item.outline-active,
+#outline-content .outline-item.outline-item-active {
+    background: rgba(201, 173, 106, .34) !important;
+    color: var(--red) !important;
+    box-shadow: inset 3px 0 0 var(--red) !important;
+    font-weight: 700 !important;
+}
+
+/* 层级区分：一级暗红粗体，二级深棕粗体，三级起逐渐变小变淡 */
+#outline-content .outline-h1 > .outline-item .outline-label {
+    font-family: var(--head), 'Noto Serif SC', serif !important;
+    font-weight: 700 !important;
+    color: var(--red) !important;
+}
+#outline-content .outline-h2 > .outline-item .outline-label {
+    font-weight: 700 !important;
+    color: #5c3c1c !important;
+}
+#outline-content .outline-h3 > .outline-item .outline-label {
+    font-size: .95em !important;
+    font-weight: 600 !important;
+    color: #5c3c1c !important;
+}
+#outline-content .outline-h4 > .outline-item .outline-label,
+#outline-content .outline-h5 > .outline-item .outline-label,
+#outline-content .outline-h6 > .outline-item .outline-label {
+    font-size: .91em !important;
+    font-weight: 600 !important;
+    color: #6b4a2a !important;
+}
+
+/* 当前标题纸签里的文字必须压过各层级配色 */
+#outline-content .outline-item.outline-active .outline-label,
+#outline-content .outline-item.outline-item-active .outline-label {
+    color: var(--red) !important;
+}
+
+/* 折叠箭头与空大纲提示 */
+#outline-content .outline-expander {
+    color: #8a6a45 !important;
+}
+#outline-content:empty:after {
+    color: #8a6a45 !important;
+}
+
+/* 4.10 顶部标题栏（Typora 自定义标题栏 / 菜单按钮 / 文件名）
+   默认是继承窗口白底 + 灰色文字，压在木纹与侧边栏纸面旁会显得很突兀。
+   改成与侧边栏同色系的暖纸底 + 深棕文字，悬停变主题黄。 */
+#top-titlebar {
+    background-color: #f3e6cd !important;
+    color: #3a2a1b !important;
+    height: 28px !important;   /* Typora 默认 24px，content 从 28px 开始，中间 4px 会露出窗口白底形成细白条 */
+    box-sizing: border-box !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+}
+#top-titlebar * {
+    color: #3a2a1b !important;
+}
+#top-titlebar .title-text {
+    color: #6b4a2a !important;
+    opacity: 1 !important;
+    font-family: var(--head), 'Noto Serif SC', serif !important;
+    letter-spacing: .02em;
+}
+#top-titlebar .toolbar-icon:hover,
+#top-titlebar .toolbar-icon.btn.hover,
+#top-titlebar .toolbar-icon.btn:hover {
+    background-color: var(--yellow) !important;
+    color: #2b1d12 !important;
+}
+
+/* 4.9b 大纲顶部装饰分隔线：细线中间留空放菱形 */
+#outline-content::before {
+    content: "◆";
+    display: block;
+    height: 18px;
+    line-height: 18px;
+    margin: 0 2px 6px;
+    text-align: center;
+    color: rgba(130, 32, 0, .70);
+    font-size: 9px;
+    background: linear-gradient(to right,
+        transparent 0,
+        rgba(107, 74, 43, .45) 12%,
+        rgba(107, 74, 43, .45) 43%,
+        transparent 45%,
+        transparent 55%,
+        rgba(107, 74, 43, .45) 57%,
+        rgba(107, 74, 43, .45) 88%,
+        transparent 100%) center / 100% 1px no-repeat;
+}
+
+
+/* 4.11 文件列表页签（侧边栏「文件」）选中与悬停细节
+   默认选中行是灰色实底（--active-file-bg-color:#efefef），放在米色纸纹上很突兀；
+   上面已把主题变量改成淡黄 + 暗红，这里再补前景文字、图标与悬停底色。 */
+#file-library .file-node-content,
+#file-library .file-list-item {
+    color: #3a2a1b !important;
+}
+#file-library .file-tree-node.active > .file-node-content,
+#file-library .file-list-item.active {
+    color: var(--red) !important;
+    font-weight: 600 !important;
+}
+#file-library .file-tree-node.active > .file-node-background {
+    background-color: rgba(201, 173, 106, .34) !important;
+    border-left: 4px solid var(--red) !important;
+}
+#file-library .file-tree-node:not(.active) > .file-node-content:hover,
+#file-library .file-list-item:not(.active):hover {
+    color: var(--red) !important;
+    background-color: rgba(224, 229, 193, .72) !important;
+}
+#file-library .file-list-item.active {
+    background-color: rgba(201, 173, 106, .34) !important;
+    box-shadow: inset 3px 0 0 var(--red);
+}
+/* 已选中的行再悬停时保持淡黄底（稍微加深一点），不要让绿色叠在黄色上 */
+#file-library .file-tree-node.active > .file-node-content:hover,
+#file-library .file-tree-node.active > .file-node-content {
+    background-color: transparent !important;
+}
+#file-library .file-list-item.active:hover {
+    background-color: rgba(201, 173, 106, .45) !important;
+}
+#file-library .file-node-icon,
+#file-library .file-list-item-file-name {
+    color: inherit !important;
+}
+
+/* 4.12 聚焦目录（TOC）时的工具条
+   Typora 默认是白底黑字的横条（background: var(--bg-color) 即白色），和下方的淡绿目录卡片割裂。
+   改成与 TOC 卡片同款的淡绿纸色 + 红色左边线 + 暗红字，删除按钮悬停变黄。 */
+#write div.md-toc-tooltip {
+    left: -4px !important;              /* 对齐 .md-toc 4px 左边框的外沿（绝对定位参照 padding box） */
+    width: calc(100% + 5px) !important;  /* 覆盖左右边框，和下方卡片同宽 */
+    background: rgba(224, 229, 193, .72) !important;
+    color: var(--red) !important;
+    border: 1px solid rgba(130, 32, 0, .28) !important;
+    border-left: 4px solid var(--red) !important;
+    border-radius: 6px 6px 0 0 !important;
+    padding: 0 8px !important;
+    box-sizing: border-box !important;
+    font-family: var(--head), 'Noto Serif SC', serif !important;
+    font-weight: 700 !important;
+}
+#write div.md-toc-tooltip span {
+    color: var(--red) !important;
+}
+#write div.md-toc-tooltip .btn,
+#write div.md-toc-tooltip .btn-default {
+    color: var(--red) !important;
+    background: transparent !important;
+}
+#write div.md-toc-tooltip .btn:hover {
+    background: var(--yellow) !important;
+    color: #2b1d12 !important;
+    border-radius: 4px !important;
+}
+#write .md-toc:focus .md-toc-content {
+    border: none !important;
+    margin: 0 !important;
+}
+
+
+/* 4.13 标题里的链接
+   原主题给 h1–h6 里的 a 设了 color:var(--red) 且 text-decoration:none，
+   和标题文字完全一样，看不出是链接。这里恢复下划线（黄色线，和正文链接一致），
+   悬停变紫并改紫色线，同时略微调整字色区分。 */
+#write h1 a, #write h2 a, #write h3 a,
+#write h4 a, #write h5 a, #write h6 a {
+    text-decoration: underline !important;
+    text-decoration-color: var(--yellow) !important;
+    text-decoration-thickness: 1.5px !important;
+    text-underline-offset: .12em !important;
+}
+#write h1 a:hover, #write h2 a:hover, #write h3 a:hover,
+#write h4 a:hover, #write h5 a:hover, #write h6 a:hover {
+    text-decoration-color: var(--purple) !important;
+    color: var(--purple) !important;
+}
+
+/* 4.14 侧边栏宽度拖动条
+   默认悬停是蓝色（#3071a9），拖动时是 opacity:.4 的灰色虚线，压在木纹 / 纸面上都看不清。
+   这里统一改成主题黄：悬停黄色实条，拖动时亮黄色虚线 + 阴影，透明度拉满。 */
+#typora-sidebar-resizer:not(.dragging) .typora-sidebar-resizer-bar:hover {
+    background: var(--yellow) !important;
+    opacity: .95 !important;
+    width: 6px !important;
+    border-radius: 3px !important;
+}
+#typora-sidebar-resizer.dragging .typora-sidebar-resizer-bar {
+    opacity: 1 !important;
+    border-right: 3px dashed var(--yellow) !important;
+    filter: drop-shadow(0 0 2px rgba(20, 10, 4, .85)) !important;
+}
+
+
+/* 4.15 代码块行号宽度修复（两位数 / 三位数不换行、不重叠）
+   本主题强制了代码字体与字号后，CodeMirror 按旧字体算出的行号宽度（内联的 width / left / margin-left）
+   偏窄：两位数是靠向左溢出勉强显示，超过 100 行（三位数）就会溢出到代码块左边缘甚至被裁。
+   这里不依赖 CodeMirror 的测量结果，直接把行号栏统一固定为 2.9em（约可容纳 999 行）：
+   - 每个行号盒宽度 2.9em（border-box，含左右 padding），文字右对齐、不换行；
+   - 行号包装层左移 -2.9em，使行号栏正好落在代码块左侧 0..2.9em 区域；
+   - 代码区（.CodeMirror-sizer）左外边距同步设为 2.9em，代码文字从行号栏右侧开始。
+   行数超过 999 时把下面三处 2.9em 一起调大（如 3.6em）。 */
+#write .md-fences.md-fences-with-lineno .CodeMirror-sizer {
+    margin-left: 2.9em !important;
+}
+#write .md-fences.md-fences-with-lineno .CodeMirror-gutter-wrapper {
+    left: -2.9em !important;
+}
+#write .md-fences .CodeMirror-gutter.CodeMirror-linenumbers {
+    width: 2.9em !important;
+    min-width: 2.9em !important;
+}
+#write .md-fences .CodeMirror-linenumber {
+    box-sizing: border-box !important;
+    width: 2.9em !important;
+    min-width: 2.9em !important;
+    padding: 0 6px !important;
+    text-align: right !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
 }

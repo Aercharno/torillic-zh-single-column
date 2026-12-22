@@ -2,10 +2,12 @@
 
 `portable_html.py` 用来把 Typora 导出的 HTML 处理成单个自包含文件，解决两个问题：
 
-1. Typora 导出 HTML 时，主题里的背景、纸纹、钱币图标会被写成本机绝对路径（`file:///C:/Users/<用户名>/...`），拷到其他设备后无法显示；
+1. Typora 导出 HTML 时，主题里的背景、纸纹会被写成本机绝对路径（`file:///C:/Users/<用户名>/...`），拷到其他设备后无法显示；正文里插入的本地图片则仍是相对路径，单独拷走 HTML 也会丢图；
 2. 主题字体的 `@font-face` 不会写进导出文件，浏览器会退回系统默认字体。
 
-脚本会把上述图片资源和 13 个主题字体（Alegreya / Crimson Text / Source Code Pro / Noto Serif SC）全部转成 data URI 内嵌进 HTML，同时移除指向 themes 目录的无效 `@import`，并修正主题里原本写错的 `copper.png` 路径。输出 `<原名>_全内嵌.html`，拷到任何设备都能完整显示。
+脚本会把上述图片资源、13 个主题字体（Alegreya / Crimson Text / Source Code Pro / Noto Serif SC）以及**正文里插入的本地图片**（相对路径、本地绝对路径或 `file:///` 形式，如 `![](img/图片.png)`）全部转成 data URI 内嵌进 HTML。输出 `<原名>_全内嵌.html`，拷到任何设备都能完整显示。
+
+> 正文图片按导出 HTML 所在目录解析相对路径；找不到原图时会列出缺失图片并提示「把 HTML 放到图片所在目录（通常是 Markdown 源文件所在目录）后重跑」，远程 `http(s)://` 图片和已是 `data:` 的图片不处理。
 
 ## 运行要求
 
