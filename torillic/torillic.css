@@ -545,13 +545,17 @@ body.typora-export-show-outline .typora-export-content {
   text-decoration: underline;
 }
 
-/* 保持 Typora 原有的 flex 居中布局，并锁死纸张宽度 */
+/* 保持 Typora 原有的 flex 居中布局，并锁死纸张宽度
+   注意：Typora 基础样式对带大纲的导出页写了 `.typora-export-show-outline #write { flex: 2 1 0% }`，
+   flex-basis 为 0 时 flex 容器会忽略 width，把 #write 拉伸到整个 .typora-export-content（最宽 1440px），
+   导致纸面占满、压到侧边栏。这里必须同时用 flex: 0 0 21cm 把 flex-basis 定死。 */
 .typora-export-content {
   display: flex !important;
   justify-content: center !important;
 }
 
 #write {
+  flex: 0 0 21cm !important;
   width: 21cm !important;
   max-width: 21cm !important;
   min-width: 21cm !important;

@@ -10,8 +10,6 @@
 2. 解压后，把其中的 `torillic.css`、`torillic.user.css` 和 `torillic/` 文件夹复制到 Typora 主题目录（偏好设置 → 外观 → 打开主题文件夹）；
 3. 重启 Typora，在「主题」菜单里选择 **Torillic**。
 
-> 也可以 `git clone` 本仓库，然后把根目录的 `torillic.css`、`torillic.user.css`、`torillic/` 复制进主题目录。
-
 ## 与原版的区别
 
 以原版发布包（[TEParsons/typora-torillic](https://github.com/TEParsons/typora-torillic) 的 `build` 分支 / Release）为基准。配色、5e 风格引述框、表格、钱币图标等原版设计均保留，主要改动如下。
@@ -54,33 +52,9 @@
 ### 导出
 
 - **导出 HTML**：木纹背景铺满页面、侧边栏透明化、内容固定 21cm 居中，并修复长公式 / 长代码溢出。
-- **打印 / PDF**：清零正文容器的页边距；PDF 上下白边的说明见下文。
+- **打印 / PDF**：清零正文容器上下左右的内外边距。
 
-### 仓库与工程
-
-- 采用发布包布局：根目录 `torillic.css` + `torillic.user.css` + `torillic/`，clone 后可直接复制到主题目录（原版 `main` 只是 CI 打包仓库）。
-- 移除原版 CI 与占位文件 `torillic.stub`，删除遗留的 `torillic/torillic.user.css`。
-- 新增排版示例 [`examples/theme-demo.md`](examples/theme-demo.md) 与预览图 `preview.jpg`。
-- `attrib.json` 补充 Noto Serif SC 的出处与 SIL OFL 1.1 授权，并附 `OFL.txt`。
-- 精简体积：12 个 TTF 字体转为 WOFF2（约 1.9MB → 0.7MB）；背景图由 6000×4000 压缩为 2400×1600；预览图用 JPG。
-- 重写 README 与 `CONTRIBUTING.md`；`.gitignore` 增加 `.backup/`、`*.bak*`、`dist/`。
-
-## 目录结构
-
-```
-.
-├── torillic.css          # 主题入口（Typora 主题列表里选的 torillic），@import 主题本体
-├── torillic.user.css     # 用户级自定义 CSS（中文 / 单栏 / 字号 / 界面与元素修复等覆盖）
-├── preview.jpg           # 主题预览图（README 顶部），截自 examples/theme-demo.md
-├── examples/
-│   └── theme-demo.md     # 排版示例文档，用于预览与截图
-├── torillic/
-│   ├── torillic.css      # 主题本体（原版 + 导出/打印相关增补）
-│   └── assets/           # 字体、图片、钱币图标等；attrib.json 记录各素材出处与授权
-├── LICENSE               # 沿用上游 CC0 1.0
-├── CONTRIBUTING.md       # 提交信息风格参考
-└── README.md
-```
+跨设备用法、大纲与页边距等注意点见 [导出说明](EXPORT.md)。
 
 ## 微调
 
@@ -94,26 +68,35 @@
 | `--lh-body` | `1.55` | 行距 |
 | `--mono` | `'Source Code Pro', 'Noto Serif SC', monospace` | 代码字体栈；把 `'Noto Serif SC'` 换成 `'Microsoft YaHei'` 可让代码里的中文用系统黑体 |
 
-## 导出 PDF 说明
+## 目录结构
 
-**导出 PDF 时页面上下会有白边，这是 Typora 内置导出器的固定行为，无法通过主题 CSS 去掉。**
+```
+.
+├── torillic.css          # 主题入口（Typora 主题列表里选的 torillic），@import 主题本体
+├── torillic.user.css     # 用户级自定义 CSS（中文 / 单栏 / 字号 / 界面与元素修复等覆盖）
+├── preview.jpg           # 主题预览图（README 顶部），截自 examples/theme-demo.md
+├── examples/
+│   └── theme-demo.md     # 排版示例文档，用于预览与截图
+├── torillic/
+│   ├── torillic.css      # 主题本体（原版 + 导出/打印相关增补）
+│   └── assets/           # 字体、图片、钱币图标等；attrib.json 记录各素材出处与授权
+├── tools/
+│   ├── portable_html.py  # 导出 HTML 便携化后处理脚本
+│   └── portable-html.md  # 该脚本的详细用法说明
+├── EXPORT.md             # 导出 HTML / PDF 与跨设备处理说明
+├── LICENSE               # 沿用上游 CC0 1.0
+├── CONTRIBUTING.md       # 提交信息风格参考
+└── README.md
+```
 
-原因是 Typora 导出 PDF 时，会在每一页的正文之上再叠加两块纯白的页眉 / 页脚遮罩（各高 46.08pt ≈ 16.26mm），即使「页首」「页尾」都设为「无」也照样绘制。它们是在正文之后画上去的，主题和 `user.css` 都覆盖不了。
+## 仓库与工程
 
-所以导出设置请按下面来：
-
-| 页边距设置 | 结果 |
-| --- | --- |
-| 默认（上下 16mm） | 字完整，上下留约 16mm 白边（正常现象） |
-| 自定义：上 / 下 ≥ 17mm | 字完整，上下留约 16.3mm 白边；左 / 右可填 0，不挡字 |
-| 自定义：上 / 下 < 16.3mm（如 0mm） | 正文铺满整页后被白色遮罩盖住，**上下文字会被截断** |
-
-想要不同观感可以走 HTML 路线，各有取舍：
-
-- **推荐：导出 HTML**。网页效果比 PDF 好看，侧边栏目录可以点击跳转。但导出的 HTML 依赖同目录的 `torillic/` 资源，文件里有图片时拷到其他设备会显示不出来。解决办法：在 Chrome / Edge 装 **SingleFile** 扩展，本地打开导出的 HTML 后用扩展「保存网页」，得到的单个 HTML 会把图片等资源全部内嵌，换设备也能正常打开。
-- **注意展开标题**：SingleFile 保存后，侧边栏目录的跳转仍正常，但大标题的展开 / 折叠会失效，所以导出 HTML 前，先在 Typora 左侧大纲里把所有标题全部展开后再导出。
-- **HTML → 浏览器打印为 PDF**：把上面的 HTML 用浏览器打开后打印、另存为 PDF（边距选「无」并勾选「背景图形」）。效果能看，但不如直接看 HTML 美观；和 Typora 直接导出 PDF 相比，区别只是**页与页之间没有白边**，最后一页内容结束后剩下的纸面仍然是白色。
-- **Typora 直接导出 PDF**：页与页之间有白边，最后一页纸面背景结束后的剩余区域也是白色；另外若把上下边距改到 16.3mm 以下，还会出现上面说的文字被遮罩截断。
+- 采用发布包布局：根目录 `torillic.css` + `torillic.user.css` + `torillic/`，clone 后可直接复制到主题目录（原版 `main` 只是 CI 打包仓库）。
+- 移除原版 CI 与占位文件 `torillic.stub`，删除遗留的 `torillic/torillic.user.css`。
+- 新增排版示例 [`examples/theme-demo.md`](examples/theme-demo.md) 与预览图 `preview.jpg`。
+- `attrib.json` 补充 Noto Serif SC 的出处与 SIL OFL 1.1 授权，并附 `OFL.txt`。
+- 精简体积：12 个 TTF 字体转为 WOFF2（约 1.9MB → 0.7MB）；背景图由 6000×4000 压缩为 2400×1600；预览图用 JPG。
+- 重写 README 与 `CONTRIBUTING.md`；`.gitignore` 增加 `.backup/`、`*.bak*`、`dist/`。
 
 ## 发布新版本（维护者）
 
