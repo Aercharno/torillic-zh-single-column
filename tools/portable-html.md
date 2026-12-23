@@ -35,7 +35,7 @@ python tools/portable_html.py "D:\path\导出文件.html" --assets "D:\path\tori
 
 ```
 输出: D:\path\导出文件_全内嵌.html  (5.80 MiB)
-图片替换: 9 处；移除本机 @import: 1 处；注入字体: 13 个
+图片替换: 主题资源 9 处 + 正文图片 2 处；移除本机 @import: 1 处；注入字体: 13 个
 ```
 
 ## 说明

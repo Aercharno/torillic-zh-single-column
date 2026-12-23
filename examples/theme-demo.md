@@ -10,7 +10,7 @@
 
 ###### 六级标题 H6
 
-正文段落：纸面会随窗口宽度伸缩，文字排成单栏，中文使用思源宋体（Noto Serif SC），英文与数字仍由 Alegreya / Crimson Text 呈现。可以自由使用 **加粗**、*斜体*、***加粗斜体***、`行内代码`、[链接](https://github.com/TEParsons/typora-torillic)、~~删除线~~ 等行内样式。
+正文段落：纸面会随窗口宽度伸缩，文字排成单栏，中文使用思源宋体（Noto Serif SC），英文与数字仍由 Alegreya / Crimson Text 呈现。可以自由使用 **加粗**、*斜体*、***加粗斜体***、`行内代码`、[链接](https://github.com/Aercharno/torillic-zh-single-column)、~~删除线~~ 等行内样式。
 
 ## 引述框（5e 资料卡风格）
 

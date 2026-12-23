@@ -2,17 +2,17 @@
 
 ![主题预览](preview.jpg)
 
-基于 [TEParsons/typora-torillic](https://github.com/TEParsons/typora-torillic) 的 Typora 主题，保留原版 D&D 5e 羊皮纸风格，针对中文写作与日常使用做了定制：单栏排版、内置中文字体、纸面随窗口伸缩，并修复界面可读性与导出问题。
+本仓库为 [Torillic](https://github.com/TEParsons/torillic) 主题的 Typora 中文 / 单栏改版，保留原版 D&D 5e 羊皮纸风格，针对中文写作与日常使用做了定制：单栏排版、内置中文字体、纸面随窗口伸缩，并修复界面可读性与导出问题。
 
 ## 安装
 
-1. 打开 [Releases](https://github.com/Aercharno/typora-torillic-zh-single-column/releases/latest)，下载最新版本的 `torillic-zh-vX.Y.Z.zip`；
+1. 打开 [Releases](https://github.com/Aercharno/torillic-zh-single-column/releases/latest)，下载最新版本的 `torillic-zh-vX.Y.Z.zip`；
 2. 解压后，把 `torillic.css` 和 `torillic/` 文件夹复制到 Typora 主题目录（偏好设置 → 外观 → 打开主题文件夹）；
 3. 重启 Typora，在「主题」菜单里选择 **Torillic**。
 
 ## 与原版的区别
 
-以原版发布包（[TEParsons/typora-torillic](https://github.com/TEParsons/typora-torillic) 的 `build` 分支 / Release）为基准。配色、5e 风格引述框、表格等原版设计均保留，主要改动如下。
+以原版发布包（[TEParsons/typora-torillic](https://github.com/TEParsons/typora-torillic) 的 `build` 分支 / Release，样式与素材来自 [TEParsons/torillic](https://github.com/TEParsons/torillic)）为基准。配色、5e 风格引述框、表格等原版设计均保留，主要改动如下。
 
 ### 排版
 
@@ -42,6 +42,8 @@
 - **搜索 / 替换面板**、**右侧滚动条**：改为实色纸面底与深棕文字 / 主题黄滑块，不再透出木纹导致看不清。
 - **底部按钮**（侧边栏开关、源码模式、拼写检查、字数统计）：做成米色纸片小标签常显，悬停变黄底，不铺整条底栏。
 - **顶部标题栏**：改成暖纸底色 + 深棕文字，高度补齐到 28px，消除原版与正文之间的细白条。
+- **菜单页**：左侧菜单与右侧内容区统一为与正文同款的米色纸面；「打开 / 导入 / 最近使用的文件」等按钮、搜索框与表格统一为纸面配色。
+- **偏好设置页**：独立页面同样改为米色纸面与纸纹；左侧分类选中 / 悬停与大纲一致，输入框、下拉框、按钮、复选框与表格统一为纸面配色。
 - **侧边栏（大纲 / 文件）**：整条铺满与正文同款的米色纸面与纸纹，四周加做旧焦边；大纲用树形竖线体现层级，当前标题为淡黄底 + 左侧红条、悬停淡绿，顶部有带菱形的装饰分隔线；「文件」页签的选中 / 悬停配色与大纲统一，文件列表文字改为深棕。
 - **侧边栏拖动条**：悬停显示主题黄竖条，拖动参考线为亮黄色虚线（原版分别是蓝色和半透明灰虚线）。
 - **YAML 头信息**：纸面绿底 + 深棕等宽字 + 红色左边线，替换原来的灰底。
@@ -52,7 +54,7 @@
 - **五、六级标题**：h5 为红色小型大写 + 左侧黄色竖线，h6 为红色小字 + 文字下方黄色虚线。
 - **多级有序列表**：按层级显示 `1.` → `a.` → `i.`（四级 `A.`）。
 - **嵌套引用块**：底色随层级由绿渐淡（绿 → 浅绿 → 淡绿 → 近纸白），不再三层就变纯白。
-- **Mermaid 甘特图**：固定在纸面宽度内，侧边栏收起时不再被裁切。
+- **Mermaid 图表**：甘特图等过宽图表按纸面宽度等比缩放、不被裁切；聚焦时源码编辑区与下方图表预览同时显示。
 
 ### 导出
 
@@ -87,20 +89,17 @@
 │   ├── portable_html.py  # 导出 HTML 便携化后处理脚本
 │   └── portable-html.md  # 该脚本的详细用法说明
 ├── EXPORT.md             # 导出 HTML / PDF 与跨设备处理说明
-├── LICENSE               # 沿用上游 CC0 1.0
+├── LICENSE               # 沿用原版 CC0 1.0
 ├── CONTRIBUTING.md       # 提交信息风格参考
 └── README.md
 ```
 
 ## 仓库与工程
 
-- 采用发布包布局：根目录 `torillic.css` + `torillic/assets/`，clone 后可直接复制到主题目录（原版 `main` 只是 CI 打包仓库）。
-- 已将原主题本体、入口与用户覆盖（`torillic.user.css`）合并为单个 `torillic.css`，不再区分 `user.css`。
-- 移除原版 CI 与占位文件 `torillic.stub`，删除遗留的 `torillic/torillic.user.css`。
-- 新增排版示例 [`examples/theme-demo.md`](examples/theme-demo.md) 与预览图 `preview.jpg`。
-- `attrib.json` 补充 Noto Serif SC 的出处与 SIL OFL 1.1 授权，并附 `OFL.txt`。
-- 精简体积：12 个 TTF 字体转为 WOFF2（约 1.9MB → 0.7MB）；背景图由 6000×4000 压缩为 2400×1600；预览图用 JPG。
-- 重写 README 与 `CONTRIBUTING.md`；`.gitignore` 增加 `.backup/`、`*.bak*`、`dist/`。
+- **单文件样式**：`torillic.css` 包含全部主题样式；安装时复制 `torillic.css` 与 `torillic/` 即可。
+- **资源与授权**：字体、图片位于 `torillic/assets/`，出处与授权见 [`attrib.json`](torillic/assets/attrib.json)，Noto Serif SC 的 OFL 全文在 `OFL.txt`。
+- **体积**：英文字体与代码字体为 WOFF2，背景图 2400×1600，预览图为 JPG。
+- **本地文件**：`.gitignore` 忽略 `dist/`（本地打包的 zip）及缓存、备份文件。
 
 ## 发布新版本（维护者）
 
@@ -125,6 +124,6 @@ EOF
 
 ## 许可
 
-沿用上游 [CC0 1.0](LICENSE)。原始主题作者 [Todd Parsons (TEParsons)](https://github.com/TEParsons)，原始仓库：[TEParsons/typora-torillic](https://github.com/TEParsons/typora-torillic)。
+沿用原版 [CC0 1.0](LICENSE)。原主题作者 [Todd Parsons (TEParsons)](https://github.com/TEParsons)，原始样式仓库：[TEParsons/torillic](https://github.com/TEParsons/torillic)，原 Typora 封装仓库：[TEParsons/typora-torillic](https://github.com/TEParsons/typora-torillic)。本仓库为独立仓库（非 GitHub fork），与原仓库没有同步提交历史。
 
 本仓库新增的 Noto Serif SC 字体遵循 [SIL Open Font License 1.1](torillic/assets/fonts/NotoSerifSC/OFL.txt)，版权归 Adobe 与 Google 所有；其余素材的出处与授权见 [`torillic/assets/attrib.json`](torillic/assets/attrib.json)。
