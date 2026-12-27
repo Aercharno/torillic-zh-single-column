@@ -1003,6 +1003,19 @@ footer.ty-footer {
     height: 30px;
 }
 
+/* 窗口宽度在 1000–1270px 且侧边栏固定（pin-outline）时，Typora 会给
+   `footer.ty-footer` 设 background-color: inherit、border-top 并加粗线，
+   同时把 `content` 底部缩到 25px 给它让位 —— 底栏因此露出 body 白底。
+   这里用更高优先级让底栏保持透明、content 延伸到底，底栏按钮与全屏 /
+   宽屏时一样直接浮在木纹上。 */
+body.typora-node footer.ty-footer {
+    background: transparent;
+    border-top: none;
+}
+body.typora-node content {
+    bottom: 0;
+}
+
 /* Typora 基础样式用 #footer-word-count / #footer-spell-check 等 ID 选择器给这些按钮设了
    opacity、padding、margin，ID 优先级高于普通类；这里把 .footer-item 与这些 ID 组合起来
    （:is() 带 ID 优先级）压过它们，不再需要 !important。 */
